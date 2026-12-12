@@ -1,0 +1,341 @@
+"name","price_omr","log_price","threads","ram_gb","storage_gb","gpu_memory_gb","resolution_mp","screen_inches","ddr5","cpu_tier","gpu_series","gpu_level","brand","fold"
+"Lenovo LOQ 83DV007GIN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 4050 Graph)",533.42,6.27930910635807,16,16,512,6,2.074,15.6,"Yes","Entry","RTX 40","Entry","Lenovo",1
+"HP Victus 15-fb3125AX Gaming Laptop (AMD Ryzen 7 7445H/ 16GB/ 512GB SSD/ Win11/ RTX 3050)",333.363,5.80923198635376,12,16,512,6,2.074,15.6,"Yes","Mid","Older","Entry","HP",10
+"HP Victus 15-fa2192TX  Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win 11/ 4GB Graphics)",319.203,5.76582726402773,12,16,512,4,2.074,15.6,"No","Entry","Older","Entry","HP",3
+"Lenovo LOQ Essential 83S000JCIN Gaming Laptop (AMD Ryzen 5 7535HS/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",363.655,5.89620561599042,12,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",6
+"Lenovo LOQ 2023 Gaming Laptop  (13th Gen Core i5/ 8GB/ 512GB SSD/ Win11/ 8GB Graph)",363.691,5.89630460601726,12,8,512,8,2.074,15.6,"Yes","Entry","RTX 40","Mid","Lenovo",10
+"Acer Aspire 7 A715-79G UN.DWCSI.001 Gaming Laptop (Intel Core 5 210H/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",323.244,5.77840745599478,12,16,512,4,2.074,15.6,"No","Entry","Older","Entry","Acer",5
+"Asus TUF Gaming A15 FA506NCG-HN199W Laptop (AMD Ryzen 7 7445HS/ 16GB / 512GB SSD/ Win11 Home / 4GB Graph)",397.434,5.98502888257275,12,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",10
+"HP Omen 16-xf0081AX Gaming Laptop (AMD Ryzen 7 7840HS/ 32GB/ 1TB SSD/ Win11/ 8GB Graph)",549.58,6.30915435014411,16,32,1024,8,3.686,16,"Yes","Mid","RTX 40","Mid","HP",9
+"Acer Aspire 5 A514-56M 2023 Gaming Laptop (13th Gen Core i5/ 8GB/ 512GB SSD/ Win11 Home)",242.31,5.49021789812231,12,8,512,0,2.304,14,"Yes","Entry","Older","Entry","Acer",10
+"Dell G15-5530 GN5530D83M6002ORB1 Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB Graph)",460.6,6.13252998738658,16,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Dell",7
+"MSI Thin A15 B7UC-611IN  Gaming Laptop (AMD Ryzen 5 7535HS/ 16GB/ 1TB SSD/ Win11/ 4GB Graph)",294.973,5.68688382672738,12,16,512,4,2.074,15.6,"Yes","Entry","Older","Entry","MSI",4
+"HP Victus 15-fb3118AX Gaming Laptop (AMD Ryzen 7 7445H/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 4050)",456.599,6.12380554399255,12,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","HP",6
+"Lenovo LOQ 83DV01LRIN AI Gaming Laptop (14th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 6GB RTX4050)",646.529,6.47161805412776,24,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",8
+"Lenovo IdeaPad Gaming 3 82K1019BIN Laptop (11th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",290.916,5.67303456570742,8,16,512,4,2.074,15.6,"No","Entry","Older","Entry","Lenovo",1
+"Lenovo LOQ 15ARP10E 83S000FYIN Gaming Laptop (AMD Ryzen 5 7535HS/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",365.675,5.90174496077315,12,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",9
+"Asus TUF A15 2026 FA506NCG-HN192WS,Gaming Laptop(AMD Ryzen 7 8845HS/ 16GB / 512GB SSD/ Win11 / 4GB Graph)",404.065,6.00157575610868,16,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",7
+"Acer Nitro 5 AN516-73G1 UN.U7CSI.007 Gaming Laptop (14th Gen Core i5/ 16GB/ 1TB SSD/ Win11/ 6GB RTX4050)",585.913,6.3731713143913,16,16,1024,6,2.304,16,"Yes","Entry","RTX 40","Entry","Acer",2
+"Lenovo Legion Pro 7i 2025 Gaming Laptop (Intel Core Ultra 9 275HX / 32GB/ 1TB SSD/ Win11/ 12GB RTX 5070 Ti)",1007.739,6.9154644865321,24,32,1024,12,4.096,16,"Yes","High","RTX 50","High","Lenovo",2
+"HP Victus 15-fa2506TX Gaming Laptop (Intel Core 5 210H/ 24GB/ 512GB SSD/ Win11/ 6GB RTX4050)",509.133,6.23270927907861,12,24,512,6,2.074,15.6,"Yes","Entry","RTX 40","Entry","HP",8
+"Lenovo LOQ 83JE01FTIN Gaming Laptop (13th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5050)",670.775,6.50843376032193,28,16,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Entry","Lenovo",9
+"Xiaomi Redmi G Pro 2024 Gaming Laptop (14th Gen Core i9/ 16GB/ 1TB SSD/ Win11 Home/ RTX 4060)",416.188,6.03113708125171,32,16,1024,8,4.096,16.1,"Yes","High","RTX 40","Mid","Other",3
+"Asus ROG Strix SCAR 18 2026 Gaming Laptop (Intel Core Ultra 9 290HX Plus/ 128GB/ 8TB SSD/ Win11/ 24GB RTX 5090 Graph)",3232.842,8.08111690551357,24,128,8192,24,8.294,18,"Yes","High","RTX 50","High","Asus",5
+"HP Victus 15-fb3102AX Gaming Laptop (AMD Ryzen 7 260/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5050)",634.406,6.45268912803127,16,16,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Entry","HP",3
+"Lenovo LOQ 15IRX9 83DV01LQIN Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 6GB Graph)",537.42,6.28677991171516,20,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",5
+"Lenovo LOQ 83JE01KEIN Gaming Laptop (14th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 8GB RTX 5060)",670.775,6.50843376032193,28,16,512,8,2.074,15.6,"Yes","Mid","RTX 50","Mid","Lenovo",4
+"Lenovo LOQ Essential 83S0009TIN Gaming Laptop (AMD Ryzen 7 7735HS/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 4050 Graph)",464.681,6.14135114866155,16,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",8
+"HP Victus 15-fa2303tx Gaming Laptop (14th Gen Core i5/ 24GB/ 512GB SSD/ Win11/ 6GB RTX3050)",436.07,6.0778027809209,16,24,512,6,2.074,15.6,"Yes","Entry","Older","Entry","HP",10
+"MSI Titan 18 HX AI A2XWIG Gaming Laptop (Intel Core Ultra 9-285HX/ 96GB/ 4TB SSD/ Win11 Pro/ 16GB Graphics RTX 5080)",2020.525,7.61111265761694,24,96,4096,16,9.216,18,"Yes","High","RTX 50","High","MSI",1
+"Red Magic Titan 16 Pro Laptop (14th Gen Core i9/ 16GB/ 1TB SSD/ Win11 Home/ RTX 4060)",488.964,6.19228886713291,32,16,1024,8,4.096,16,"Yes","High","RTX 40","Mid","Other",7
+"HP 15-fc0761AU Laptop (AMD Ryzen 7 7730U/ 16GB/ 512GB SSD/ Win11 Home)",317.183,5.75947889437745,16,16,512,0,2.074,15.6,"No","Mid","Older","Entry","HP",8
+"Acer Aspire 7 A715-79G UN.U2KSI.006 Gaming Laptop (Intel Core 7 240H/ 16GB/ 512GB SSD/ Win11 Home/ 6GB Graph)",343.449,5.83903862902368,16,16,512,6,2.074,15.6,"No","Mid","Older","Entry","Acer",8
+"Asus TUF Gaming A16 FA608PP-QT014WS Laptop (AMD Ryzen 9 8940HX/ 16GB/ 1TB SSD/ Win11 Home/ 8GB RTX 5070 Graph)",888.992,6.79008823659827,32,16,1024,8,4.096,16,"Yes","High","RTX 50","High","Asus",4
+"HP Victus 15-fa2619TX Gaming Laptop (14th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 4050)",571.769,6.34873506365813,24,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","HP",1
+"Lenovo Legion Pro 5 161IRX9 Laptop (14th Gen Core i9/ 32GB/ 1TB SSD/ Win11/ 8GB Graph)",606.118,6.40707468658589,32,32,1024,8,4.096,16,"Yes","High","RTX 40","High","Lenovo",6
+"Asus Vivobook 16X K3605ZU-MBN541WS Laptop (12th Gen Core i5/ 16 GB RAM/ 512 GB SSD/ Win 11/ 6GB Graphics)",376.424,5.93071616763388,12,16,512,6,2.304,16,"No","Entry","RTX 40","Entry","Asus",5
+"HP Victus 16-s0089AX Gaming Laptop (AMD Ryzen 7 7840HS/ 16GB/ 1TB SSD/ Win11/ 6GB Graph)",444.476,6.09689606024543,16,16,1024,6,2.074,16.1,"Yes","Mid","Older","Entry","HP",4
+"HP HyperX OMEN 15 15-ga0054TX Gaming Laptop (Intel Core 7 240H/ 24GB RAM/ 1TB SSD/ Win11/ 8GB-RTX 5050)",699.062,6.54973943644056,16,24,1024,8,4.096,15.3,"Yes","Mid","RTX 50","Entry","HP",7
+"Lenovo LOQ 15IRX9 83DV01K3IN AI Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX3050)",464.115,6.14013236634539,16,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",1
+"Lenovo LOQ Essential 83S000FWIN Gaming Laptop (AMD Ryzen 7 7735HS/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 4050 Graph)",464.681,6.14135114866155,16,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",9
+"HP Victus 15-fa2382TX Gaming Laptop (14th Gen Core i5/ 24GB/ 512GB SSD/ Win11/ 6GB RTX4050)",516.827,6.24770819568573,16,24,512,6,2.074,15.6,"Yes","Entry","RTX 40","Entry","HP",4
+"Asus ROG Zephyrus Duo 16 OLED (2026) GX651AR-SR074WS Gaming Laptop (Intel Core Ultra 9 386H/ 32GB/ 2TB SSD/ Win11/ 12GB Graphics RTX 5070 Ti)",2343.773,7.7595173030039,16,32,2048,12,5.184,16,"Yes","High","RTX 50","High","Asus",6
+"Asus TUF Gaming A15 2026 FA506NCG-HN443WS Gaming Laptop (AMD Ryzen 7 155/ 16GB /512GB SSD/ Win11 Home / 4GB Graph)",375.818,5.92910498365029,12,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",9
+"HP Victus 15-fa2652TX Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 6GB RTX3050 Graph)",464.681,6.14135114866155,16,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","HP",9
+"Asus TUF F16  FX607VJR-TU325WS Laptop (Intel Core 5 205H/ 16GB/ 512GB SSD/ Win11/ 6GB Graph)",424.271,6.05037240200538,12,16,512,6,2.304,16,"No","Entry","Older","Entry","Asus",8
+"HP Victus 15-fb3362AX Gaming Laptop (AMD Ryzen 7 7445HS/ 12GB/ 512GB SSD/ Win11/ 6GB RTX 3050)",383.86,5.95027790277773,12,12,512,6,2.074,15.6,"Yes","Mid","Older","Entry","HP",8
+"Asus ROG Zephyrus Duo 16 OLED (2026) GX651AX-SR099WS Gaming Laptop (Intel Core Ultra 9 386H/ 64GB/ 2TB SSD/ Win11/ 24\GB Graphics RTX 5090)",2949.931,7.98953705922981,16,64,2048,24,5.184,16,"Yes","High","RTX 50","High","Asus",6
+"HP Victus 15-fa2556TX Gaming Laptop (Intel Core 5 210H/ 24GB/ 512GB SSD/ Win11/ 6GB RTX3050)",484.886,6.18391381176215,12,24,512,6,2.074,15.6,"Yes","Entry","Older","Entry","HP",2
+"Lenovo LOQ Essential 83S0009SIN Gaming Laptop (AMD Ryzen 7 7735HS/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",404.065,6.00157575610868,16,16,512,6,2.074,15.6,"Yes","Mid","Older","Entry","Lenovo",1
+"Acer Aspire 7 A715-79G UN.U35SI.002 Gaming Laptop (Intel Core 5 210H/ 16GB/ 512GB SSD/ Win11 Home/ 6GB Graph)",410.167,6.01656439384044,12,16,512,6,2.074,15.6,"No","Entry","RTX 40","Entry","Acer",6
+"Lenovo LOQ 15IRX10 83JE00U6IN Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5050)",690.98,6.53811087978874,28,16,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Entry","Lenovo",5
+"HP Victus 15-fa2104TX  Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11 Home/ 6GB Graph)",521.256,6.25624128383813,16,16,512,6,2.074,15.6,"No","Mid","RTX 40","Entry","HP",5
+"Asus TUF Gaming F16 FX677VU-RL055WS Laptop (Intel Core 5 210H/ 16GB/ 512GB SSD/ Win11/ 6GB Graph)",553.799,6.3168018050292,12,16,512,6,2.304,16,"Yes","Entry","RTX 40","Entry","Asus",4
+"Lenovo LOQ 15IRX10 83JE019WIN Gaming Laptop (13th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5060)",646.529,6.47161805412776,20,16,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Mid","Lenovo",6
+"HP Victus 15-fa2531TX Gaming Laptop (13th Gen Core i7/ 24GB/ 512GB SSD/ Win11/ 6GB RTX4050)",505.092,6.22474059090074,20,24,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","HP",2
+"Lenovo LOQ 15IRX9 83DV01A5IN Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 6GB RTX4050)",565.708,6.33807804402037,20,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",5
+"Lenovo Legion 5 15AHP10 83M00074IN Gaming Laptop (AMD Ryzen 7 260/ 16GB/ 1TB SSD/ Win11/ 8GB RTX5060)",749.576,6.61950771333588,16,16,1024,8,2.304,15.3,"Yes","Mid","RTX 50","Mid","Lenovo",8
+"HP Victus 15-fb3185AX Gaming Laptop (AMD Ryzen 7 260/ 24GB/ 1TB SSD/ Win11/ 8GB Graph)",625.919,6.43922096975686,16,24,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Entry","HP",7
+"Lenovo LOQ 15ARP10E 83S000J8IN Gaming Laptop (AMD Ryzen 5 7535HS/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",375.778,5.92899854348819,12,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",5
+"Lenovo LOQ Essential 83S000G8IN Gaming Laptop (AMD Ryzen 5 7535HS/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",363.655,5.89620561599042,12,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",6
+"Lenovo LOQ 2025 83JE019XIN Gaming Laptop (13th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5050)",602.154,6.4005132265475,20,16,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Entry","Lenovo",8
+"Lenovo LOQ Essential 83S000CRIN Gaming Laptop (AMD Ryzen 7 170/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",383.86,5.95027790277773,16,16,512,6,2.074,15.6,"Yes","Mid","Older","Entry","Lenovo",3
+"Asus ROG Zephyrus G16 2026 GU605CP-QR117WS Gaming Laptop (Intel Core Ultra 7 255H/ 32GB/ 1TB SSD/ Win11/ 8GB RTX 5070 Graph)",1495.151,7.30998248406877,16,32,1024,8,4.096,16,"Yes","Mid","RTX 50","High","Asus",10
+"Acer Nitro Lite NL16-71G Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX4050)",472.359,6.15773928970146,12,16,512,6,2.304,16,"Yes","Entry","RTX 40","Entry","Acer",9
+"Asus ROG Strix G16 G614PR-RV032WS Gaming Laptop (AMD Ryzen 9 8940HX/ 16GB/ 1TB SSD/ Win11/ 12GB RTX 5070Ti Graph)",1131.456,7.03126057788356,32,16,1024,12,2.304,16,"Yes","High","RTX 50","High","Asus",10
+"Lenovo Legion Pro 5 16IAX10H 83LU006WIN Gaming Laptop (Intel Core Ultra 9 275HX/ 32GB/ 1TB SSD/ Win11/ 12GB Graph RTX 5070Ti)",1519.397,7.32606882460357,24,32,1024,12,4.096,16,"Yes","High","RTX 50","High","Lenovo",6
+"Gigabyte A16 CMHH2IN893SH Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 6GB Graph)",444.476,6.09689606024543,12,16,512,6,2.304,16,"Yes","Entry","RTX 40","Entry","Other",7
+"HP Victus 15-fa2617TX  Gaming Laptop (14th Gen Core i7/ 16GB/ 512GB SSD/ Win 11/ 6GB Graphics)",598.036,6.39365095280754,24,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","HP",10
+"Lenovo LOQ 83DV01K8IN AI Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 6GB RTX4050)",565.708,6.33807804402037,20,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",9
+"MSI Raider 18 Max HX A2WI-1257IN Gaming Laptop (Intel Core Ultra 9 290HX/ 32GB/ 2TB SSD/ Win11 Home/ 16GB Graph)",2222.541,7.70640641491194,24,32,2048,16,9.216,18,"Yes","High","RTX 50","High","MSI",2
+"Lenovo Legion Pro 7 83F500Q6IN FIFA World Cup 26 Edition AI Gaming Laptop (Intel Core Ultra 9 290HX Plus/ 64GB/ 1TB SSD/ Win11/ RTX 5090 24GB)",2519.559,7.83183916519118,24,64,1024,24,4.096,16,"Yes","High","RTX 50","High","Lenovo",5
+"Asus TUF Gaming A16 FA607NUQ-RL208W Gaming Laptop (AMD Ryzen 7 170/ 8GB / 512GB SSD/ Win11 / 6GB RTX4050 Graph)",505.092,6.22474059090074,16,8,512,6,2.304,16,"Yes","Mid","RTX 40","Entry","Asus",2
+"Asus ROG Strix SCAR 18 2026 G835LXG-TQ492WS Gaming Laptop (Intel Core Ultra 9 290HX Plus/ 64GB/ 2TB SSD/ Win11/ 24GB RTX 5090 Graph)",2828.7,7.94757252113974,24,64,2048,24,9.216,18,"Yes","High","RTX 50","High","Asus",8
+"HP Victus 15-FA2315TX Gaming Laptop (14th Gen Core i5/ 24GB/ 512GB SSD/ Win11/ 6GB RTX3050)",432.353,6.06924238420508,16,24,512,6,2.074,15.6,"Yes","Entry","Older","Entry","HP",9
+"Lenovo LOQ Essential 83S000GLIN Gaming Laptop (AMD Ryzen 7 7735HS/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 4050 Graph)",464.681,6.14135114866155,16,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",1
+"Asus ROG Strix G16 G615LM-TS268WS Gaming Laptop (Intel Core Ultra 7 255HX/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5060 Graphics)",969.813,6.87710326940715,20,16,1024,8,4.096,16,"Yes","Mid","RTX 50","Mid","Asus",5
+"HP 15-fc0837AU Laptop (AMD Ryzen 7 7730U/ 16GB/ 512GB SSD/ Win11 Home)",303.039,5.71386151009786,16,16,512,0,2.074,15.6,"No","Mid","Older","Entry","HP",2
+"MSI Katana 15 HX B14WEK-104IN Gaming Laptop (14th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 8GB RTX 5050 Graph)",561.667,6.33090914758999,16,16,512,8,2.074,15.6,"Yes","Entry","RTX 50","Entry","MSI",8
+"HP Victus 15-fa2203TX Gaming Laptop (Intel Core 5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 4050)",525.499,6.26434828736562,12,16,512,6,2.074,15.6,"No","Entry","RTX 40","Entry","HP",3
+"Asus ROG Strix G16 G614PH-RV073WS Gaming Laptop (AMD Ryzen 9 8940HX/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5050 Graph)",888.992,6.79008823659827,32,16,1024,8,2.304,16,"Yes","High","RTX 50","Entry","Asus",9
+"HP Victus 15-fa2316TX Gaming Laptop (14th Gen Core i5/ 24GB/ 512GB SSD/ Win11/ 6GB RTX3050)",440.435,6.08776287489687,16,24,512,6,2.074,15.6,"Yes","Entry","Older","Entry","HP",9
+"Lenovo Legion 5 15AHP10 83M00073IN Gaming Laptop (AMD Ryzen 7 260/ 16GB/ 1TB SSD/ Win11/ 8GB RTX5050)",686.939,6.5322454964315,16,16,1024,8,2.304,15.3,"Yes","Mid","RTX 50","Entry","Lenovo",7
+"HP Omen 16-ap0182AX Gaming Laptop (AMD Ryzen 9 8940HX/ 24GB/ 1TB SSD/ Win11/ 8GB RTX 5070 Graph)",1169.886,7.06466158714718,32,24,1024,8,2.304,16,"Yes","High","RTX 50","High","HP",4
+"Lenovo LOQ 2025 15IRX10 83JE00U4IN Gaming Laptop (13th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5060)",691.021,6.53817021404394,24,16,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Mid","Lenovo",1
+"Lenovo LOQ 2025 15IRX10 83JE00U5IN Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5060)",806.999,6.69332242911181,28,16,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Mid","Lenovo",1
+"Acer Nitro V ANV15-52 NH.QZ9SI.001 Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 8GB RTX5050)",602.077,6.40038534410617,16,16,512,8,2.074,15.6,"No","Mid","RTX 50","Entry","Acer",2
+"Asus ROG Strix G16 G615LP-S5022WS Gaming Laptop (Intel Core Ultra 9 275HX / 32GB/ 1TB SSD/ Win11/ 8GB RTX 5070 Graphics)",1272.893,7.1490475416076,24,32,1024,8,4.096,16,"Yes","High","RTX 50","High","Asus",3
+"Gigabyte A16 3VHK3IN893SH Gaming Laptop (AMD Ryzen 7 260/ 16GB/ 512GB SSD/ Win11/ 8GB Graph)",606.118,6.40707468658589,16,16,512,8,2.304,16,"Yes","Mid","RTX 50","Mid","Other",5
+"Lenovo Legion Pro 7 16IAX10H 83F500D8IN AI Gaming Laptop (Intel Core Ultra 9 275HX / 64GB/ 1TB SSD/ Win11/ 24GB RTX5090)",1978.057,7.58987032875431,24,64,1024,24,4.096,16,"Yes","High","RTX 50","High","Lenovo",7
+"Asus TUF F16 (2026) FX608JMI-TU251WS Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5060 8GB Graphics)",848.582,6.74356672113624,24,16,1024,8,2.304,16,"Yes","Mid","RTX 50","Mid","Asus",10
+"Asus TUF F16 (2026) FX608JHI-TU225WS Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5050 8GB Graphics)",771.802,6.64872804044507,24,16,1024,8,2.304,16,"Yes","Mid","RTX 50","Entry","Asus",7
+"Lenovo LOQ 15AHP10 83JG00H1IN Gaming Laptop (AMD Ryzen 7 250/ 16GB/ 512GB SSD/ Win11/ 8GB RTX 5060 Graph)",646.529,6.47161805412776,16,16,512,8,2.074,15.6,"Yes","Mid","RTX 50","Mid","Lenovo",10
+"Lenovo LOQ 15AHP10 83JG00H0IN Gaming Laptop (AMD Ryzen 7 250/ 16GB/ 512GB SSD/ Win11/ 8GB RTX 5050 Graph)",646.529,6.47161805412776,16,16,512,8,2.074,15.6,"Yes","Mid","RTX 50","Entry","Lenovo",10
+"Alienware 15 Gaming Laptop (AMD Ryzen 7 260/ 16GB/ 512GB SSD/ Win 11/ 6GB RTX 4050)",561.667,6.33090914758999,16,16,512,6,2.304,15,"Yes","Mid","RTX 40","Entry","Alienware",5
+"Asus ROG Zephyrus G14 OLED (2026) GU405AP-SY041WS Gaming Laptop (Intel Core Ultra 9 386H/ 32GB/ 1TB SSD/ Win11 Home/ 8GB RTX 5070 Graphics)",1454.74,7.28258246947981,16,32,1024,8,5.184,14,"Yes","High","RTX 50","High","Asus",9
+"Dell Alienware 15 Gaming Laptop (Intel Core 5 210H/ 16GB/ 1TB SSD/ Win 11/ 8GB RTX 5060)",525.333,6.26403234723175,12,16,1024,8,2.304,15.3,"Yes","Entry","RTX 50","Mid","Dell",8
+"Lenovo LOQ Essential 83S000FPIN Gaming Laptop (AMD Ryzen 7 170/ 16GB/ 512GB SSD/ Win11/ 4GB RTX 3050A Graph)",383.86,5.95027790277773,16,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","Lenovo",8
+"Lenovo LOQ Essential 83S000CPIN Gaming Laptop (AMD Ryzen 7 170/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 4050 Graph)",464.681,6.14135114866155,16,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",3
+"Lenovo LOQ 15IAX9E 83LK00D9IN Gaming Laptop (12th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 4050 Graph)",484.68,6.18348887936332,16,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",8
+"MSI Katana 15 B13UDXK-2401IN Gaming Laptop (13th Gen Core i5/ 16GB/ 1TB SSD/ Win11 Home/ 6GB Graph)",395.983,5.98137128104006,12,16,1024,6,2.074,15.6,"No","Entry","Older","Entry","MSI",7
+"Lenovo LOQ 15IRX9 83DV01BHIN Gaming Laptop (13th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 4060)",705.164,6.55843039987295,20,16,1024,8,2.074,15.6,"Yes","Mid","RTX 40","Mid","Lenovo",1
+"Lenovo LOQ 2024 15IRX9 83DV01AAIN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX4050)",517.215,6.24845864879733,16,16,512,6,2.074,15.6,"Yes","Entry","RTX 40","Entry","Lenovo",8
+"HP Victus 15-fa2103tx Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 6GB RTX4050)",484.886,6.18391381176215,16,16,512,6,2.074,15.6,"No","Mid","RTX 40","Entry","HP",3
+"HP Victus 15-fb3120AX Gaming Laptop (AMD Ryzen 7 7445H/ 16GB/ 512GB SSD/ Win11/ RTX 3050)",414.208,6.02636826311586,12,16,512,6,2.074,15.6,"Yes","Mid","Older","Entry","HP",6
+"HP Victus 15-fb3130AX Gaming Laptop (AMD Ryzen 7 7445H/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 4050)",486.907,6.18807313975403,12,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","HP",8
+"MSI Katana 15 B13UDXK Gaming Laptop (13th Gen Core i5/ 16GB/ 1TB SSD/ Win11 Home/ 6GB Graph)",400.065,5.99162703390629,12,16,1024,6,2.074,15.6,"No","Entry","Older","Entry","MSI",1
+"Alienware 16 Aurora Gaming Laptop (Intel Core 7 240H/ 16GB/ 1TB SSD/ Win 11/ RTX 5060 8GB Graph)",746.585,6.61550947519909,16,16,1024,8,4.096,16,"Yes","Mid","RTX 50","Mid","Alienware",2
+"HP Victus 15-fa2701TX Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 6GB RTX 4050)",488.928,6.1922152393703,12,16,512,6,2.074,15.6,"No","Entry","RTX 40","Entry","HP",5
+"MSI Titan 18 HX Gaming Laptop (Intel Core Ultra 9-285HX / 32GB/ 1TB SSD/ Win11 Home/ RTX 5070)",1454.376,7.2823322216369,24,32,1024,12,9.216,18,"Yes","High","RTX 50","High","MSI",5
+"Lenovo LOQ 15ARP9 83JC0045IN Gaming Laptop (AMD Ryzen 7 7435H/ 24GB/ 512GB SSD/ Win11/ 6GB RTX 4050 Graph)",602.926,6.40179446946184,16,24,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",4
+"Lenovo LOQ 2024 83GS003NIN Gaming Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",458.256,6.12742797992379,12,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",4
+"MSI Stealth 14 AI Studio A1VFG-053IN Gaming Laptop (Intel Core Ultra 7 155H/ 16GB/ 1TB SSD/ Win11 Home/ 8GB RTX 4060 Graph)",658.652,6.49019532218531,22,16,1024,8,2.304,14,"Yes","Mid","RTX 40","Mid","MSI",7
+"HP Victus 15-FB3359AX Gaming Laptop (AMD Ryzen 7 7445HS/ 12GB/ 512GB SSD/ Win11/ 6GB RTX 3050)",400.065,5.99162703390629,12,12,512,6,2.074,15.6,"Yes","Mid","Older","Entry","HP",7
+"HP Victus 15-fa2624TX Gaming Laptop (14th Gen Core i5/ 12GB/ 512GB SSD/ Win11/ 6GB RTX3050)",440.435,6.08776287489687,20,12,512,6,2.074,15.6,"Yes","Entry","Older","Entry","HP",3
+"Asus TUF Gaming A15 FA506NCG-HN448WS Gaming Laptop (AMD Ryzen 7 155/ 16GB / 1TB SSD/ Win11 Home / 4GB Graph)",436.394,6.07854550501014,12,16,1024,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",4
+"HP Victus 15-fa2680TX Gaming Laptop (Intel Core 5 210H/ 12GB/ 512GB SSD/ Win11 Home/ 6GB RTX3050 Graph)",424.271,6.05037240200538,12,12,512,6,2.074,15.6,"Yes","Entry","Older","Entry","HP",9
+"Lenovo Legion Pro 7 83F500Q5IN AI Gaming Laptop ( Intel Core Ultra 9 290HX Plus/ 32GB/ 1TB SSD/ Win11/ RTX 5080 16GB)",1974.016,7.58782532533039,24,32,1024,16,4.096,16,"Yes","High","RTX 50","High","Lenovo",8
+"Lenovo Legion Pro 5 16IAX10 83F300D7IN Gaming Laptop (Intel Core Ultra 7 251HX/ 24GB/ 512GB SSD/ Win11/ 8GB Graph RTX 5060)",1091.045,6.99489123154524,18,24,512,8,4.096,16,"Yes","Mid","RTX 50","Mid","Lenovo",10
+"Lenovo LOQ 15IRX9 83DV01LTIN Gaming Laptop (14th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 6GB Graph)",606.118,6.40707468658589,24,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",7
+"Dell Alienware 15 2026 Gaming Laptop (Intel Core 7 240H/ 16GB/ 512GB SSD/ Win 11/ 6GB RTX 4050)",602.077,6.40038534410617,16,16,512,6,2.304,15.3,"Yes","Mid","RTX 40","Entry","Dell",4
+"HP Victus 15-fa2630TX Gaming Laptop (14th Gen Core i5/ 12GB/ 512GB SSD/ Win 11/ 6GB Graphics)",420.23,6.04080218043644,20,12,512,6,2.074,15.6,"Yes","Entry","Older","Entry","HP",5
+"Alienware 15 2026 Gaming Laptop (AMD Ryzen 7 260/ 16GB/ 512GB SSD/ Win 11/ 6GB RTX 3050)",464.681,6.14135114866155,16,16,512,6,2.304,15.3,"Yes","Mid","Older","Entry","Alienware",6
+"Acer Nitro 5 AN516-74G1 Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 6GB RTX4050)",626.323,6.43986621247195,24,16,1024,6,2.304,16,"Yes","Mid","RTX 40","Entry","Acer",4
+"Asus TUF F16 (2026) FX688JHI-TU364WS Gaming Laptop (14th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 8GB RTX 5050 8GB Graphics)",646.529,6.47161805412776,16,16,512,8,2.304,16,"Yes","Entry","RTX 50","Entry","Asus",3
+"Asus TUF A16 2026 FA608UMI-TU288WS Gaming Laptop (AMD Ryzen 7 260/ 16GB / 512GB SSD/ Win11 / 8GB RTX 5060 Graph)",808.171,6.69477366979322,16,16,512,8,2.304,16,"Yes","Mid","RTX 50","Mid","Asus",1
+"Lenovo LOQ 15IRX9 83DV01K0IN Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 6GB RTX4050)",565.708,6.33807804402037,20,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",8
+"Asus TUF F16 FX608JPR-QT073WS Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5070 8GB Graphics)",929.403,6.83454244453463,24,16,1024,8,4.096,16,"Yes","Mid","RTX 50","High","Asus",10
+"Asus ROG Strix G16 2026 G614PW-RV078WS Gaming Laptop (AMD Ryzen 9 8940HX/ 16GB/ 1TB SSD/ Win11/ 16GB RTX 5080 Graph)",1414.33,7.25441119970843,32,16,1024,16,2.304,16,"Yes","High","RTX 50","High","Asus",8
+"Lenovo LOQ 15ARP10E 83S00074IN Gaming Laptop (AMD Ryzen 7 7735HS/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",540.653,6.2927776682525,16,16,512,6,2.074,15.6,"Yes","Mid","Older","Entry","Lenovo",2
+"Lenovo LOQ 15IRX10 83JE010SIN Gaming Laptop (13th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5050)",602.077,6.40038534410617,20,16,1024,8,2.074,16,"Yes","Mid","RTX 50","Entry","Lenovo",2
+"Asus TUF A15  FA506NCQ-HN006W Gaming Laptop (AMD Ryzen 7 170/ 16GB / 512GB SSD/ Win11 Home / 4GB Graph)",428.348,6.05993594932013,16,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",4
+"Lenovo Legion Pro 5 2025 83NN003CIN Gaming Laptop (14th Gen Core i9/ 32GB/ 1TB SSD/ Win11 Home/ 8GB RTX5070 Graph)",987.998,6.89568067345432,32,32,1024,8,4.096,16,"Yes","High","RTX 50","High","Lenovo",2
+"Lenovo LOQ 15IRX9 83DV01A9IN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX3050)",456.231,6.12299926019396,16,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",5
+"Lenovo Legion Pro 5 16AFR10 83F20037IN Gaming Laptop (AMD Ryzen 9 9955HX / 32GB/ 1TB SSD/ Win11 Home/ 8GB Graph)",996.08,6.90382757564416,32,32,1024,8,4.096,16,"Yes","High","RTX 50","Mid","Lenovo",1
+"HP Victus 15-fb3189AX Gaming Laptop (AMD Ryzen 7 7445H/ 16GB/ 512GB SSD/ Win11/ 4GB RTX 2050)",457.759,6.12634284474856,12,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","HP",8
+"HP Omen 16-ap0181AX Gaming Laptop (AMD Ryzen 9 8940HX/ 24GB/ 1TB SSD/ Win11/ 8GB RTX 5060 Graph)",842.762,6.73668459311099,32,24,1024,8,2.304,16,"Yes","High","RTX 50","Mid","HP",7
+"HP Victus 15-fb3134AX Gaming Laptop (AMD Ryzen 7 7445H/ 16GB/ 512GB SSD/ Win11/ RTX 3050)",416.188,6.03113708125171,12,16,512,6,2.074,15.6,"Yes","Mid","Older","Entry","HP",6
+"HP Victus 16-r1705TX Gaming Laptop (14th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 6GB RTX3050 Graph)",484.923,6.18399011544672,16,16,512,6,2.074,16.1,"Yes","Entry","Older","Entry","HP",10
+"Asus TUF Gaming F16 FX607VB-RL087WS Laptop (Intel Core 5 210H/ 16GB/ 512GB SSD/ Win11/ 4GB Graph)",424.307,6.05045724983321,12,16,512,4,2.304,16,"No","Entry","Older","Entry","Asus",2
+"Razer Launches Blade 18 (2025) Laptop (Intel Core Ultra 9 275HX/ 32GB/ 2TB SSD/ Win11/ 24GB Graphics)",1592.136,7.37283178989132,24,32,2048,24,4.096,18,"Yes","High","RTX 50","High","Other",7
+"Asus TUF Gaming A15 FA566NFR-HN259W Laptop (AMD Ryzen 7 7435HS/ 16GB / 512GB SSD/ Win11 Home / 4GB Graph)",404.065,6.00157575610868,16,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",6
+"MSI Thin 15 B13UC-2019IN Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",335.383,5.81527316235618,16,16,512,4,2.074,15.6,"No","Mid","Older","Entry","MSI",4
+"HP Victus 15-fa1319TX Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 6GB RTX 4050)",448.109,6.1050365063929,12,16,512,6,2.074,15.6,"No","Entry","RTX 40","Entry","HP",1
+"Lenovo LOQ 15IRX9 83DV00BEIN Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 4060)",697.082,6.54690305089948,28,16,1024,8,2.074,15.6,"Yes","Mid","RTX 40","Mid","Lenovo",7
+"Dell G15-5530 Gaming Laptop (13th Gen Core i5/ 16GB/ 1TB SSD/ Win11/ 6GB Graph)",404.065,6.00157575610868,16,16,1024,6,2.074,15.6,"Yes","Entry","Older","Entry","Dell",7
+"Lenovo LOQ 15IRH8 82XV00F7IN 2023 Gaming Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 8GB Graph)",573.826,6.35232621447609,12,16,512,8,2.074,15.6,"Yes","Entry","RTX 40","Mid","Lenovo",6
+"Asus ROG Strix SCAR 16 2023 G634JZ-NM057WS Gaming Laptop (13th Gen Core i9/ 32GB/ 1TB SSD/ Win11 Home/ 12GB Graph)",1188.071,7.08008626244654,32,32,1024,12,4.096,16,"Yes","High","RTX 40","High","Asus",10
+"Lenovo Legion 5 15IRX10 83LY0106IN Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 8GB RTX 5060)",953.649,6.86029567921915,20,16,512,8,2.304,15.3,"Yes","Mid","RTX 50","Mid","Lenovo",10
+"HP Victus 15-fa3006TX Gaming Laptop (Intel Core 7 230H/ 16GB/ 512GB SSD/ Win11 Home/ 6GB RTX3050 Graph)",501.051,6.21670789231115,16,16,512,6,2.074,15.6,"No","Mid","Older","Entry","HP",9
+"Asus TUF Gaming F16 FX607VJR-TU326WS Laptop (Intel Core 7 230H/ 16GB/ 512GB SSD/ Win11/ 6GB Graph)",488.887,6.19213137892631,16,16,512,6,2.304,16,"No","Mid","Older","Entry","Asus",7
+"HP HyperX OMEN 16 16-ap1058AX Gaming Laptop (AMD Ryzen 9 9955HX/ 24GB RAM/ 1TB SSD/ Win11/ 8GB-RTX 5070)",1212.277,7.10025568837096,32,24,1024,8,2.304,16,"Yes","High","RTX 50","High","HP",3
+"Asus TUF Gaming F16 FX607VU-RL174W Laptop (Intel Core 5 210H/ 16GB/ 512GB SSD/ Win11/ 6GB Graph)",557.625,6.32368669344843,12,16,512,6,2.304,16,"No","Entry","RTX 40","Entry","Asus",3
+"Lenovo LOQ 15IRX10 83JE01N6IN Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5060)",929.403,6.83454244453463,24,16,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Mid","Lenovo",8
+"HP Victus 15-FA2558TX Gaming Laptop (Intel Core 5 210H/ 24GB/ 512GB SSD/ Win11/ 6GB RTX3050)",432.353,6.06924238420508,12,24,512,6,2.074,15.6,"Yes","Entry","Older","Entry","HP",10
+"HP Victus 15-fa3009TX Gaming Laptop (Intel Core 7 230H/ 16GB/ 512GB SSD/ Win11 Home/ 6GB RTX3050 Graph)",505.092,6.22474059090074,16,16,512,6,2.074,15.6,"No","Mid","Older","Entry","HP",9
+"Lenovo LOQ 15IRX10 83JE01N9IN Gaming Laptop (14th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 8GB RTX 5050)",650.57,6.4778489016942,24,16,512,8,2.074,15.6,"Yes","Mid","RTX 50","Entry","Lenovo",2
+"Lenovo Legion Pro 5 16IAX10 83F300D8IN Gaming Laptop (Intel Core Ultra 9 290HX Plus/ 24GB/ 512GB SSD/ Win11/ 12GB Graph RTX 5070)",1276.938,7.1522203035618,24,24,512,12,4.096,16,"Yes","High","RTX 50","High","Lenovo",10
+"Acer 16 Nitro 5 Pro AN5P16-73G2 Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 6GB RTX4050)",626.323,6.43986621247195,24,16,1024,6,2.304,16,"Yes","Mid","RTX 40","Entry","Acer",5
+"Lenovo Legion 5 2026 83RW004JIN AI Gaming Laptop (Intel Core Ultra 7 356H/ 16GB/ 512GB SSD/ Win11/ RTX 5060 8GB)",1064.778,6.97052160571043,16,16,512,8,4.096,15.3,"Yes","Mid","RTX 50","Mid","Lenovo",10
+"Asus ROG Zephyrus G16 2026 GU606AW-TB043WS Gaming Laptop (Intel Core Ultra 9 386H/ 32GB/ 2TB SSD/ Win11/ 16GB RTX 5080 Graph)",2141.72,7.66936452350898,16,32,2048,16,4.096,16,"Yes","High","RTX 50","High","Asus",2
+"Asus TUF 16 2026 FX610JH-TU064WS Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5050 8GB Graphics)",775.843,6.65395018012622,24,16,1024,8,2.304,16,"Yes","Mid","RTX 50","Entry","Asus",8
+"Lenovo Legion 5 2026 83Q7009JIN AI Gaming Laptop (AMD Ryzen 7 250/ 16GB/ 512GB SSD/ Win11/ RTX 5050 8GB)",767.76,6.64347718430937,16,16,512,8,4.096,15.3,"Yes","Mid","RTX 50","Entry","Lenovo",3
+"Asus TUF 16 2026 FX610JH-TU080WS Gaming Laptop (14th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 8GB RTX 5050 8GB Graphics)",626.323,6.43986621247195,16,16,512,8,2.304,16,"Yes","Entry","RTX 50","Entry","Asus",2
+"Acer Nitro 5 AN516-74G1 2026 Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX5050)",779.884,6.65914519067531,24,16,1024,8,2.304,16,"Yes","Mid","RTX 50","Entry","Acer",7
+"Acer Nitro 5 2026 AN516-74G1 Gaming Laptop (14th Gen Core i5/ 16GB/ 1TB SSD/ Win11/ 6GB RTX4050)",678.857,6.52041050154943,16,16,1024,6,2.304,16,"Yes","Entry","RTX 40","Entry","Acer",10
+"Asus TUF A16 2026 FA608UHI-TU238WS Gaming Laptop (AMD Ryzen 7 260/ 16GB / 512GB SSD/ Win11 / 8GB RTX 5050 Graph)",646.529,6.47161805412776,16,16,512,8,2.304,16,"Yes","Mid","RTX 50","Entry","Asus",9
+"Lenovo LOQ 15IRX9 83DV01JXIN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX3050)",448.517,6.10594658490537,16,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",4
+"Asus ROG Strix Scar 18 (2026) G835LWG-TQ363WZ Gaming Laptop (Intel Core Ultra 9 290HX Plus/ 32GB/ 1TB SSD/ Win11/ 16GB RTX 5080 Graph)",1980.078,7.59089151685205,24,32,1024,16,8.294,18,"Yes","High","RTX 50","High","Asus",10
+"Asus ROG Zephyrus G14 GA403GM-SY163WS Gaming Laptop (AMD Ryzen AI 9 465/ 16GB/ 1TB SSD/ Win11/ RTX 5060-8GB Graph)",1050.634,6.95714907045576,20,16,1024,8,5.184,14,"Yes","High","RTX 50","Mid","Asus",9
+"HP Victus 15-fa2508TX Gaming Laptop (Intel Core 5 210H/ 24GB/ 512GB SSD/ Win11/ 6GB RTX4050)",522.307,6.25825553761168,12,16,512,6,2.074,15.6,"No","Entry","RTX 40","Entry","HP",4
+"Alienware 16 Area-51 2026 Gaming Laptop (Intel Core Ultra 9 290HX Plus/ 64GB/ 2TB SSD/ Win 11/ RTX 5090 24GB)",2575.325,7.8537310187258,24,64,2048,24,4.096,16,"Yes","High","RTX 50","High","Alienware",5
+"Alienware 18 Area-51 2026 Gaming Laptop (Intel Core Ultra 9 290HX Plus/ 64GB/ 2TB SSD/ Win 11/ 24GB RTX5090)",2671.907,7.89054772866159,24,64,2048,24,4.096,18,"Yes","High","RTX 50","High","Alienware",1
+"Alienware 16X Aurora 2026 Gaming Laptop (Core Ultra 9 290HX Plus/ 32GB/ 1TB SSD/ Win 11/ RTX 5070Ti 12GB Graph)",1431.706,7.2666220191796,24,32,1024,12,4.096,16,"Yes","High","RTX 50","High","Alienware",9
+"Asus ROG Strix G16 (2026) G614PM-TS219WS Gaming Laptop (AMD Ryzen 9 8940HX/ 16GB/ 1TB SSD/ Win11/ RTX 5060 8GB Graphics)",1010.224,6.91792736742349,32,16,1024,8,4.096,16,"Yes","High","RTX 50","Mid","Asus",7
+"Lenovo LOQ 83JE01KLIN Gaming Laptop (14th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 8GB RTX 5050)",646.529,6.47161805412776,28,16,512,8,2.074,15.6,"Yes","Mid","RTX 50","Entry","Lenovo",6
+"Asus ROG Strix G16 G615LP-TS210WS Gaming Laptop (Intel Core Ultra 9 290HX Plus/ 32GB/ 1TB SSD/ Win11/ 8GB RTX 5070 Graphics)",1252.687,7.13304612321188,24,32,1024,8,4.096,16,"Yes","High","RTX 50","High","Asus",3
+"MSI Katana 15 HX B14WEK-264IN Gaming Laptop (14th Gen Core i9/ 16GB/ 1TB SSD/ Win11 Home/ 8GB RTX 5050 Graph)",727.35,6.58940779221947,32,16,1024,8,3.686,15.6,"Yes","High","RTX 50","Entry","MSI",3
+"Asus TUF A14 2026 FA401GM-RG038WS Gaming Laptop (AMD Ryzen AI 9 465/ 16GB/ 512GB SSD/ Win11/8GB RTX5060)",808.171,6.69477366979322,20,16,512,8,4.096,14,"Yes","High","RTX 50","Mid","Asus",5
+"Asus ROG Zephyrus G16 2026 GU606AR-TB039WS Gaming Laptop (Intel Core Ultra 9 386H/ 32GB/ 2TB SSD/ Win11/ 12GB RTX 5070Ti Graph)",1980.078,7.59089151685205,16,32,2048,12,4.096,16,"Yes","High","RTX 50","High","Asus",4
+"Asus ROG Flow Z13 2025 GZ302EA-RU520WS Gaming Laptop (AMD Ryzen AI MAX+ 395/ 32GB/ 1TB SSD/ Win11)",969.813,6.87710326940715,32,32,1024,0,4.096,13.4,"Yes","High","Older","Entry","Asus",1
+"Asus TUF A15 FA506NCQ-HN007WS Gaming Laptop (AMD Ryzen 7 170/ 16GB / 512GB SSD/ Win11 Home / 4GB Graph)",388.346,5.96189669482549,16,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",1
+"HP Victus 15-fa2500TX Gaming Laptop (Intel Core 5 210H/ 24GB/ 512GB SSD/ Win11/ 4GB RTX3050A)",383.86,5.95027790277773,12,24,512,4,2.074,15.6,"Yes","Entry","Older","Entry","HP",6
+"Lenovo Legion 5 2025 83LY00SUIN Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 8GB RTX 5050)",658.652,6.49019532218531,20,16,512,8,2.304,15.3,"Yes","Mid","RTX 50","Entry","Lenovo",6
+"Asus TUF A15 FA506NCQ-HN009WS Gaming Laptop (AMD Ryzen 7 170/ 16GB / 1TB SSD/ Win11 Home / 4GB Graph)",440.475,6.08785369007669,16,16,1024,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",1
+"Lenovo LOQ 83DV018MIN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX3050)",468.318,6.14914755235024,16,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",8
+"MSI Thin 15 B13UDX-129IN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win 11/ 6GB RTX 3050)",403.095,5.99917226617618,12,16,1024,6,2.074,15.6,"No","Entry","Older","Entry","MSI",8
+"Lenovo Legion 7a Gaming Laptop (AMD Ryzen Z2 Extreme / 32GB/ 1TB SSD/ Win11 Home/ 8GB Graph)",808.207,6.69481821382933,16,32,1024,8,4.096,16,"Yes","High","RTX 50","Mid","Lenovo",4
+"Lenovo LOQ ‎‎15IAX9E 83LK009VIN  Gaming Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 4GB RTX 3050A Graph)",444.516,6.0969860498067,12,16,512,4,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",5
+"Lenovo LOQ 2025 15IRX10 83JE00U3IN Gaming Laptop (14th Gen Core i7/ 32GB/ 1TB SSD/ Win11/ 8GB RTX 5060)",888.628,6.7896787002462,28,32,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Mid","Lenovo",7
+"HP Victus 15-fa2197TX Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 3050)",404.065,6.00157575610868,12,16,512,6,2.074,15.6,"No","Entry","Older","Entry","HP",6
+"Lenovo LOQ 2025 83JG008MIN Gaming Laptop (AMD Ryzen 7 250/ 24GB/ 1TB/ Win11/ 8GB RTX 5060)",852.623,6.74831748027502,16,24,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Mid","Lenovo",1
+"Alienware 16 Aurora OAN1625000801MINO Gaming Laptop (Intel Core 7 240H/ 16GB/ 1TB SSD/ Win 11/ RTX 5050 8GB Graph)",638.447,6.45903866497955,16,16,1024,8,4.096,16,"Yes","Mid","RTX 50","Entry","Alienware",10
+"MSI Thin 15 B13UDX-128IN Gaming Laptop (13th Gen Core i5/ 16GB/ 1TB SSD/ Win 11/ 6GB RTX 3050)",363.655,5.89620561599042,12,16,1024,6,2.074,15.6,"No","Entry","Older","Entry","MSI",3
+"Lenovo LOQ 2025 83JG008NIN Gaming Laptop (AMD Ryzen 7 250/ 24GB/ 1TB/ Win11/ 8GB RTX 5050)",708.195,6.56271947950038,16,24,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Entry","Lenovo",9
+"Asus TUF Gaming A15 FA506NCG-HN200WS Laptop (AMD Ryzen 7 7445HS/ 16GB / 512GB SSD/ Win11 / 4GB Graph)",391.942,5.97111386965975,12,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",8
+"HP Victus 15-fb3123AX  Gaming Laptop (AMD Ryzen 7 7445H/ 16GB/ 512GB SSD/ Win11/ 4GB RTX 2050)",397.842,5.98605494154044,12,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","HP",6
+"HP Victus 15-fa2191TX Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ RTX 3050)",389.962,5.96604929847907,12,16,512,4,2.074,15.6,"No","Entry","Older","Entry","HP",10
+"HP Omen 16-ap0165AX Gaming Laptop (AMD Ryzen AI 7 350/ 24GB/ 1TB SSD/ Win11/ 8GB RTX 5050 Graph)",692.839,6.54079764896636,16,24,1024,8,2.304,16,"Yes","Mid","RTX 50","Entry","HP",1
+"Asus TUF Gaming A15 FA506NCG-HN251WS Laptop (AMD Ryzen 7 7445HS/ 16GB / 1TB SSD/ Win11 / 4GB Graph)",404.106,6.00167721978415,12,16,1024,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",7
+"Asus Stix Scar 18 (G835) Gaming Laptop (Intel Core Ultra 9/ 32GB/ 2TB SSD/ Win11 Home/ 16GB Graph)",1616.382,7.38794559728485,8,32,2048,16,4.096,18,"Yes","High","RTX 50","High","Asus",3
+"Asus TUF Gaming A15 FA566NCR-HN254WS Laptop (AMD Ryzen 7 7435HS/ 16GB / 512GB SSD/ Win11 Home / 4GB Graph)",401.277,5.9946519619,16,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",9
+"Asus Vivobook 16X K3605VC-RP413WS Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",393.138,5.97416069527044,12,16,512,4,2.304,16,"No","Entry","Older","Entry","Asus",1
+"MSI Thin 15 B12UC-2242IN Gaming Laptop (12th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 4GB RTX2050 Graph)",351.532,5.8623007455138,16,16,512,4,2.074,15.6,"No","Mid","Older","Entry","MSI",6
+"MSI Thin 15 B12UC-2240IN Gaming Laptop (12th Gen Core i7/ 16GB/ 512GB SSD/ Win11 Home/ 4GB RTX3050 Graph)",379.455,5.93873601272977,16,16,512,4,2.074,15.6,"No","Mid","Older","Entry","MSI",8
+"ASUS TUF Gaming A18 2025 Laptop (AMD Ryzen 7 260 Processor/ 16GB/ 2TB SSD/ Win11/ RTX5070 Graph)",808.171,6.69477366979322,16,16,2048,8,4.096,18,"Yes","Mid","RTX 50","High","Asus",9
+"HP Victus 15-fa1278TX Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX4050)",460.64,6.13261682686387,12,16,512,6,2.074,15.6,"No","Entry","RTX 40","Entry","HP",8
+"Acer Aspire 7 A715-79G UN.34NSI.002 Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 4GB Graph)",350.582,5.85959463061012,12,16,512,4,2.074,15.6,"No","Entry","Older","Entry","Acer",4
+"Acer Aspire 3D 15 SpatialLabs Edition  A3D15-71GM 3D Laptop (13th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 6GB RTX 4050)",604.098,6.40373643642907,16,16,1024,6,8.294,15.6,"Yes","Mid","RTX 40","Entry","Acer",8
+"Lenovo Ideapad Gaming 3 15ARH7 82SB00QSIN Laptop (AMD Ryzen 7 7735HS / 16GB/ 512GB SSD/ Win11/ 6GB Graph RTX 3050)",404.065,6.00157575610868,16,16,512,6,2.074,15.6,"Yes","Mid","Older","Entry","Lenovo",1
+"Lenovo IdeaPad Pro 5 83D5000SIN Gaming Laptop (AMD Ryzen 7 8845HS/ 16GB/ 1TB SSD/ Win11/ RTX 4050 6GB Graphics)",705.932,6.55951891557398,22,16,1024,6,2.621,16,"Yes","High","RTX 40","Entry","Lenovo",6
+"Gigabyte Aorus 16X ASG-63USC65SH Gaming Laptop (14th Gen Core i9/ 32GB/ 2TB SSD/ Win11 Home/ 8GB Graph)",767.76,6.64347718430937,32,32,2048,8,4.096,16,"Yes","High","RTX 40","High","Other",7
+"Asus TUF Gaming A14 2024 Gaming Laptop (AMD Ryzen 9 AI HX 370/ 16GB/ 1TB SSD/ Win11 Home/ 8GB Graph)",719.268,6.57823402818733,24,16,1024,8,2.074,14,"Yes","High","RTX 40","Mid","Asus",2
+"Lenovo Legion 9 16IRX9 83G0003AIN Gaming Laptop (14th Gen Core i9/ 64GB/ 2TB SSD/ Win11/ 16GB RTX 4090 Graph)",2008.001,7.60489497881946,32,64,2048,16,6.4,16,"Yes","High","RTX 40","High","Lenovo",2
+"HP Victus 15-FA1279TX Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX4050)",444.112,6.09607678287423,12,16,512,6,2.074,15.6,"No","Entry","RTX 40","Entry","HP",3
+"Lenovo LOQ 15IRX9 83DV00BHIN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX3050)",467.954,6.14837000048852,16,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",7
+"Lenovo Legion 5 83DG009DIN Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB Graph)",1091.045,6.99489123154524,24,16,1024,8,4.096,16,"Yes","Mid","RTX 40","High","Lenovo",6
+"Lenovo Legion Pro 5 83DF003PIN Gaming Laptop (14th Gen Core i9/ 32GB/ 1TB SSD/ Win11/ 8GB Graph)",1333.508,7.19556834285417,32,32,1024,8,4.096,16,"Yes","High","RTX 40","High","Lenovo",5
+"Lenovo IdeaPad Pro 5 83D2001GIN Gaming Laptop (Intel Core Ultra 9 185H/ 32GB/ 1TB SSD/ Win11)",718.904,6.57772783003054,22,32,1024,0,5.184,14,"Yes","High","Older","Entry","Lenovo",4
+"Lenovo LOQ 15IRX9 83DV00BCIN Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 6GB RTX3050)",524.529,6.26250071706097,20,16,512,6,2.074,15.6,"Yes","Mid","Older","Entry","Lenovo",10
+"Razer Blade 18 Gaming Laptop (14th Gen Core i9/ 32GB/ 1TB SSD/ Win11 Home/ 16GB Graph)",1414.33,7.25441119970843,32,32,1024,16,4.096,18,"Yes","High","RTX 40","High","Other",4
+"Lenovo Legion Pro 7i 2024 Gaming Laptop (14th Gen Core i9/ 32GB/ 1TB SSD/ Win11 Home/ 12GB Graph)",1203.257,7.09278732574369,32,32,1024,12,4.096,16,"Yes","High","RTX 40","High","Lenovo",1
+"Lenovo Legion 9i 83AG0044IN Laptop (13th Gen Core i9/ 32GB/ 2TB SSD/ Win11/ 16GB Graph)",1847.115,7.52138024139037,32,32,2048,16,6.4,16,"Yes","High","RTX 40","High","Lenovo",1
+"Dell Alienware X17 R1 D569936WIN9 Gaming Laptop (11th Gen Core i9/ 32GB/ 1TB SSD/ Win 11/ 16GB Graph)",1171.903,7.06638420220667,16,32,1024,16,2.074,17.3,"No","High","Older","High","Dell",9
+"Lenovo IdeaPad Pro 5 83SG0017IN Gaming Laptop (AMD Ryzen AI 9 465/ 32GB/ 1TB SSD/ Win11)",767.76,6.64347718430937,20,32,1024,0,5.184,14,"Yes","High","Older","Entry","Lenovo",3
+"HP Victus 15-fa2651TX Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 6GB RTX 4050)",527.318,6.26780378211917,12,16,512,6,2.074,15.6,"No","Entry","RTX 40","Entry","HP",9
+"MSI Katana 15 HX B14WEK-111IN Gaming Laptop (14th Gen Core i7/ 16GB/ 512GB SSD/ Win11 Home/ 8GB RTX 5050 Graph)",719.268,6.57823402818733,24,16,512,8,2.074,15.6,"Yes","Mid","RTX 50","Entry","MSI",4
+"Lenovo Legion 5 2026 83Q7009KIN AI Gaming Laptop (AMD Ryzen 7 250/ 16GB/ 512GB SSD/ Win11/ RTX 5060 8GB)",1004.162,6.9119086418171,16,16,512,8,4.096,15.3,"Yes","Mid","RTX 50","Mid","Lenovo",7
+"Asus ROG Strix G16 2026 G615LW-TS356WS Gaming Laptop (Intel Core Ultra 9 290HX Plus/ 32GB/ 1TB SSD/ Win11/ 16GB RTX 5080 Graphics)",1899.256,7.54921750952011,24,32,1024,16,4.096,16,"Yes","High","RTX 50","High","Asus",5
+"Asus ROG Zephyrus G14 OLED (2026) GU405AP-SY060WS Gaming Laptop (Intel Core Ultra 9 386H/ 16GB/ 1TB SSD/ Win11 Home/ 8GB RTX 5070 Graphics)",1373.919,7.22542251907949,16,16,1024,8,5.184,14,"Yes","High","RTX 50","High","Asus",2
+"HP Victus 15-fa2650TX Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 6GB RTX 4050)",472.763,6.15859420583843,12,16,512,6,2.074,15.6,"No","Entry","RTX 40","Entry","HP",1
+"Lenovo LOQ 15AHP11 83TN00E1IN Gaming Laptop (AMD Ryzen 7 250/ 24GB/ 512GB SSD/ Win11/ 8GB RTX 5050 Graph)",743.514,6.61138759558171,16,24,512,8,2.074,15.3,"Yes","Mid","RTX 50","Entry","Lenovo",3
+"Lenovo Legion 5 15IRX10 83LY0105IN Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 8GB RTX 5050)",913.239,6.81699762070824,20,16,512,8,2.304,15.3,"Yes","Mid","RTX 50","Entry","Lenovo",3
+"Alienware Area 51 16 Gaming Laptop (Intel Core Ultra 9290HX Plus/ 32GB/ 1TB SSD/ Win 11/ RTX 5070 12GB)",1911.38,7.55558077324275,24,32,1024,12,4.096,16,"Yes","High","RTX 50","High","Alienware",3
+"Lenovo LOQ 83TN00DXIN Gaming Laptop (AMD Ryzen 7 250/ 24GB/ 512GB SSD/ Win11/ 8GB RTX 5050 Graph)",727.35,6.58940779221947,16,24,512,8,2.074,15.3,"Yes","Mid","RTX 50","Entry","Lenovo",4
+"Asus ROG Zephyrus G16 2026 GU606AR-TB112WS Gaming Laptop (Intel Core Ultra 9 386H/ 32GB/ 1TB SSD/ Win11/ 12GB RTX 5070Ti Graph)",1737.614,7.4602681867974,16,32,1024,12,4.096,16,"Yes","High","RTX 50","High","Asus",6
+"Acer Nitro 5 Pro AN5P16-74G2 Gaming Laptop (14th Gen Core i5/ 16GB/ 1TB SSD/ Win11/ 8GB RTX5050)",739.473,6.60593777032812,16,16,1024,8,2.304,16,"Yes","Entry","RTX 50","Entry","Acer",5
+"Acer Nitro 5 Pro AN5P16-73G2 Gaming Laptop (14th Gen Core i5/ 16GB/ 1TB SSD/ Win11/ 6GB RTX4050)",678.857,6.52041050154943,16,16,1024,6,2.304,16,"Yes","Entry","RTX 40","Entry","Acer",8
+"Asus ProArt P16 (2026) H7606WW-SE066WS Laptop (AMD Ryzen AI 9 12 Core 370HX/ 32GB/1TB SSD/ 16GB RTX 5080 Graphics)",1899.256,7.54921750952011,24,32,1024,16,9.216,16,"Yes","High","RTX 50","High","Asus",1
+"Lenovo LOQ 15IRX10 83JE01G5IN  Gaming Laptop (13th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5050)",646.529,6.47161805412776,20,16,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Entry","Lenovo",10
+"MSI Thin A15 B7UC-102IN Gaming Laptop (AMD Ryzen 5 7535HS/ 16GB/ 512GB SSD/ Win11/ 4GB Graph)",363.655,5.89620561599042,12,16,512,4,2.074,15.6,"Yes","Entry","Older","Entry","MSI",9
+"Asus ROG Strix G18 2026 G815LR-TT292WS Gaming Laptop (Intel Core Ultra 9 290HX Plus/ 32GB/ 1TB SSD/ Win11/ 12GB RTX 5070Ti Graphics)",1575.972,7.36262750376254,24,32,1024,12,4.096,16,"Yes","High","RTX 50","High","Asus",10
+"Lenovo LOQ 83JE010TIN Gaming Laptop (13th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5060)",714.863,6.57209091594317,20,16,1024,8,2.074,15.6,"Yes","Mid","RTX 50","Mid","Lenovo",6
+"Lenovo LOQ 2024 83DV01K2IN AI Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX4050)",505.092,6.22474059090074,12,16,512,6,2.074,15.6,"Yes","Entry","RTX 40","Entry","Lenovo",1
+"Dell Alienware 15 Gaming Laptop (AMD Ryzen 5 220/ 16GB/ 1TB SSD/ Win 11/ 8GB RTX 5060)",719.304,6.57828407781989,12,16,1024,8,2.304,15.3,"Yes","Entry","RTX 50","Mid","Dell",9
+"Asus TUF Gaming A16 FFA607NUQ-RL047WS Gaming Laptop (AMD Ryzen 7 170/ 16GB / 512GB SSD/ Win11 / 6GB RTX4050 Graph)",602.118,6.40045343938976,16,16,512,6,2.304,16,"Yes","Mid","RTX 40","Entry","Asus",2
+"Alienware 16X Aurora Gaming Laptop (Core Ultra 9 275HX/ 32GB/ 1TB SSD/ Win 11/ RTX 5070 8GB Graph)",1293.098,7.16479616862982,24,32,1024,8,4.096,16,"Yes","High","RTX 50","High","Alienware",10
+"Lenovo Legion Pro 5 16IAX10 83F3007BIN Gaming Laptop (Intel Core Ultra 9 275HX/ 32GB/ 1TB SSD/ Win11/ 8GB Graph)",1291.481,7.16354490085199,24,32,1024,8,4.096,16,"Yes","High","RTX 50","High","Lenovo",2
+"Lenovo LOQ 15ARP9 83JC00LRIN Gaming Laptop (AMD Ryzen 5 7235HS/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",414.208,6.02636826311586,8,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",5
+"Lenovo LOQ ‎15ARP9 83JC00LSIN AI Gaming Laptop (AMD Ryzen 5 7235HS/ 16GB/ 512GB SSD/ Win11/ 4GB RTX 3050A Graph)",387.897,5.96073984046396,8,16,512,4,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",5
+"Lenovo Legion Pro 5 16IAX10 83F3007CIN Gaming Laptop (Intel Core Ultra 7 255HX/ 32GB/ 1TB SSD/ Win11/ 8GB Graph)",1067.243,6.97283396670347,20,32,1024,8,4.096,16,"Yes","Mid","RTX 50","Mid","Lenovo",4
+"HP Victus 15-fa2375TX Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 6GB RTX 4050)",468.722,6.15000984216718,12,16,512,6,2.074,15.6,"No","Entry","RTX 40","Entry","HP",4
+"MSI Katana 15 HX B14WFK-261IN Gaming Laptop (14th Gen Core i9/ 16GB/ 1TB SSD/ Win11 Home/ 8GB RTX 5060 Graph)",888.992,6.79008823659827,32,16,1024,8,3.686,15.6,"Yes","High","RTX 50","Mid","MSI",1
+"MSI Thin 15 B13UC-124IN Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",383.86,5.95027790277773,16,16,512,4,2.074,15.6,"No","Mid","Older","Entry","MSI",3
+"Lenovo LOQ 15ARP9 83JC00K1IN Gaming Laptop (AMD Ryzen 5 7235HS/ 24GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",464.722,6.14143937734174,8,24,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",4
+"HP Victus 15-fb3124AX  Gaming Laptop (AMD Ryzen 7 7445H/ 16GB/ 512GB SSD/ Win11/ 6GB Graph)",509.133,6.23270927907861,12,16,512,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","HP",5
+"Asus Vivobook 16X K3605VC-RP492WS Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",484.523,6.18316490182431,16,16,512,4,2.304,16,"No","Mid","Older","Entry","Asus",4
+"MSI Cyborg 15 A12UDX-1468IN Gaming Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX3050 Graph)",382.688,5.9472200357864,12,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","MSI",1
+"Lenovo LOQ 2024 15IRX9 83DV00X6IN Gaming Laptop (13th Gen Core i5/ 24GB/ 512GB SSD/ Win11/ 6GB RTX3050)",525.297,6.26396381692133,16,24,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",5
+"Razer Blade 14 2025 Gaming Laptop",1414.366,7.25443665313291,20,16,1024,8,5.184,14,"Yes","High","RTX 50","Mid","Other",5
+"Lenovo LOQ 2024 15IRX9 83DV00X4IN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX4050)",707.145,6.56123573680586,16,16,512,6,2.074,15.6,"Yes","Entry","RTX 40","Entry","Lenovo",5
+"Lenovo LOQ ‎15IRX9 83DV00XEIN Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 6GB RTX3050)",571.769,6.34873506365813,20,16,512,6,2.074,15.6,"Yes","Mid","Older","Entry","Lenovo",8
+"Asus ROG Strix SCAR 16 (2025) G635 Gaming Laptop (Intel Core Ultra 9 Processor 275HX/ 32GB/ 2TB SSD/ Win11 Home/ RTX5070 Graph)",1616.419,7.38796848765144,24,32,2048,12,4.096,16,"Yes","High","RTX 50","High","Asus",4
+"Lenovo LOQ ‎15IRX9 83DV00XCIN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX3050)",474.42,6.16209300531089,16,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",10
+"Asus TUF Gaming A15 FA566NCR-HN054WS Laptop (AMD Ryzen 7 7435HS/ 16GB / 512GB SSD/ Win11 Home / 4GB Graph)",420.068,6.04041660293416,16,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",9
+"HP Victus 15-fa1274TX Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 6GB Graph)",524.933,6.2632706354,16,16,512,6,2.074,15.6,"No","Mid","RTX 40","Entry","HP",9
+"Acer Aspire 7 A715-79G UN.34NSI.001 Gaming Laptop (13th Gen Core i5/ 8GB/ 512GB SSD/ Win11/ 4GB Graph)",363.655,5.89620561599042,12,8,512,4,2.074,15.6,"No","Entry","Older","Entry","Acer",7
+"Asus TUF Gaming A15 FA506NCR-HN054W Laptop (AMD Ryzen 7 7435HS/ 16GB / 512GB SSD/ Win11 Home / 4GB Graph)",412.188,6.02147955595108,16,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",7
+"Asus TUF Gaming A16 2024 Gaming Laptop (AMD Ryzen 9 AI HX 370/ 16GB/ 1TB SSD/ Win11 Home/ 8GB Graph)",808.171,6.69477366979322,24,16,1024,8,2.074,16,"Yes","High","RTX 40","Mid","Asus",3
+"MSI Thin 15 B12UC-1692IN Gaming Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 4GB RTX3050 Graph)",383.496,5.9493291905052,12,16,512,4,2.074,15.6,"No","Entry","Older","Entry","MSI",3
+"Asus ROG Zephyrus G16 GU605MI-QP253WS Gaming Laptop ( Intel Core Ultra 9 185H/ 32GB/ 1TB SSD/ Win11 Home/ 8GB Graph)",1115.291,7.01687063639024,22,32,1024,8,4.096,16,"Yes","High","RTX 40","High","Asus",3
+"Dell G15-5530 15.6 Gaming Laptop (13th Gen Core i5/ 8GB/ 512GB SSD/ Win11/ 6GB Graph)",416.188,6.03113708125171,16,8,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Dell",4
+"Lenovo Legion Y9000K 2024 Gaming Laptop (14th Gen Core i9/ 64GB/ 2TB SSD/ Win11/ 16GB Graph)",1414.33,7.25441119970843,32,64,2048,16,6.4,16,"Yes","High","RTX 40","High","Lenovo",8
+"Dell 15 G15-5530 Gaming Laptop (13th Gen Core i5/ 16GB/ 1TB SSD/ Win11/ 6GB Graph)",493.413,6.201346551539,16,16,1024,6,2.074,15.6,"Yes","Entry","Older","Entry","Dell",2
+"Dell G15-5530 GN5530D83M6001ORB1 Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB Graph)",459.024,6.1291024962753,16,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Dell",2
+"Lenovo LOQ 15IRX9 83DV007JIN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB Graph)",460.64,6.13261682686387,16,16,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",5
+"Asus ROG Strix G16 2023 G614JU-N3221WS Gaming Laptop (13th Gen Core i5/ 16GB/ 1TB SSD/ Win11/ 6GB Graph)",775.843,6.65395018012622,16,16,1024,6,2.304,16,"Yes","Entry","RTX 40","Entry","Asus",1
+"Asus Vivobook 16X 2023 K3605ZF-MB521WS Laptop (12th Gen Core i5/ 8GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",347.491,5.85073876538888,12,8,512,4,2.304,16,"No","Entry","Older","Entry","Asus",8
+"HP Victus 15-fb0777AX Gaming Laptop (AMD Ryzen 5 5600H/ 8GB/ 512GB SSD/ Win11/ 4GB Graph)",306.708,5.72589615490131,12,8,512,4,2.074,15.6,"No","Entry","Older","Entry","HP",9
+"Lenovo Legion 7i 82TD009KIN Gaming Laptop (12th Gen Core i9/ 32GB/ 1TB SSD/ Win11/ 16GB Graph)",1523.438,7.32872490183134,24,32,1024,16,4.096,16,"Yes","High","Older","High","Lenovo",5
+"Asus TUF F15 FA507RE-HN043WS 2022 Gaming Laptop (AMD Ryzen 7 6800H/ 16GB/ 1TB SSD/ Win11/ 4GB Graph)",549.58,6.30915435014411,16,16,1024,4,2.074,15.6,"Yes","Mid","Older","Entry","Asus",2
+"Asus ROG Zephyrus G15 2022 GA503RM-HQ057WS Gaming Laptop (AMD Ryzen 9 6900HS/ 16GB/ 1TB SSD/ Win11/ 6GB Graph)",872.828,6.77173851466423,16,16,1024,6,3.686,15.6,"Yes","High","Older","Mid","Asus",2
+"Lenovo IdeaPad Gaming 3 15IAH7 82S900R6IN Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",362.038,5.89174917869225,12,16,512,4,2.074,15.6,"No","Entry","Older","Entry","Lenovo",9
+"Asus ROG Zephyrus G14 GA402RJZ-L4134WS Gaming Laptop (AMD Ryzen 7 6800HS/ 16GB/ 1TB SSD/ Win11/ 8GB Graph)",742.181,6.60959314872997,16,16,1024,8,2.304,14,"Yes","Mid","Older","Mid","Asus",10
+"Acer Aspire 5 A515-57G UN.K9TSI.002 Gaming Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",363.691,5.89630460601726,16,16,512,4,2.074,15.6,"No","Entry","Older","Entry","Acer",6
+"HP Victus 15-fa0350TX Laptop (12th Gen Core i5/ 8GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",373.046,5.92170173643677,12,8,512,4,2.074,15.6,"No","Entry","Older","Entry","HP",9
+"HP Victus 16-e0650AX Gaming Laptop (AMD Ryzen 7 5800H/ 8GB/ 512GB SSD/ Win11/ 4GB Graph)",363.655,5.89620561599042,16,8,512,4,2.074,16.1,"No","Mid","Older","Entry","HP",2
+"Dell Inspiron 5520 Laptop (12th Gen Core i5/ 8GB/ 512GB SSD/ Win11/ 4GB Graph)",383.86,5.95027790277773,16,8,512,4,2.074,15.6,"Yes","Entry","Older","Entry","Dell",1
+"Dell Alienware x15 R1 D569932WIN9 Gaming Laptop (11th Gen Core i7/ 16GB/ 1TB SSD/ Win 11/ 6GB Graph)",1016.285,6.92390910061337,16,16,1024,6,2.074,15.6,"No","Mid","Older","Mid","Dell",9
+"MSI Sword 15 A11UC-892IN Gaming Laptop (11th Gen Core i5/ 8GB/ 512GB SSD/ Win10 Home/ 4GB Graph)",335.367,5.81522545456639,12,8,512,4,2.074,15.6,"No","Entry","Older","Entry","MSI",5
+"Acer Nitro 5 AN515-52 (UN.Q49SI.001) Gaming Laptop (8th Gen Core i5/ 8GB/ 1TB/ Win10 Home/ 4GB Graph)",355.573,5.87373057274807,8,8,1024,4,2.074,15.6,"No","Entry","Older","Entry","Acer",7
+"HP HyperX OMEN 15 15-ga0054AX Gaming Laptop (Intel Core 7 240H/ 24GB RAM/ 1TB SSD/ Win11/ 8GB-RTX 5050)",743.514,6.61138759558171,16,24,1024,8,4.096,15.3,"Yes","Mid","RTX 50","Entry","HP",6
+"MSI Cyborg 15 A2RUDX-110IN Gaming Laptop (Intel Core 7 240H/ 16GB/ 512GB/ Win 11/ 6GB RTX 3050)",484.886,6.18391381176215,16,16,512,6,2.074,15.6,"Yes","Mid","Older","Entry","MSI",2
+"Alienware 15 Gaming AI Laptop (Intel Core 7 240H/ 32GB/ 1TB SSD/ Win 11/ 8GB RTX 5060)",860.705,6.7577518208636,16,32,1024,8,2.304,15.3,"Yes","Mid","RTX 50","Mid","Alienware",7
+"Asus TUF 16 2026 FX610JM-TU105WS Gaming Laptop (14th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 8GB RTX 5060 8GB Graphics)",848.582,6.74356672113624,24,16,512,8,2.304,16,"Yes","Mid","RTX 50","Mid","Asus",8
+"Alienware 15 Gaming 2026 Laptop (Intel Core 7 240H/ 16GB/ 512GB SSD/ Win 11/ 6GB RTX 3050)",553.584,6.31641350215169,16,16,512,6,2.304,15.3,"Yes","Mid","Older","Entry","Alienware",6
+"Alienware 15 AMD 2026 Gaming Laptop (AMD Ryzen 7 260/ 16GB/ 512GB SSD/ Win 11/ 8GB RTX 5050)",628.344,6.44308778719723,16,16,512,8,2.304,15.3,"Yes","Mid","RTX 50","Entry","Alienware",6
+"Alienware 2026 15 Gaming Laptop (Intel Core 7 240H/ 16GB/ 512GB SSD/ Win 11/ 8GB RTX 5050)",654.611,6.4840411660811,16,16,512,8,2.304,15.3,"Yes","Mid","RTX 50","Entry","Alienware",6
+"Alienware 15 2026 Gaming Laptop (Intel Core 7 240H/ 16GB/ 512GB SSD/ Win 11/ 8GB RTX 5060)",695.021,6.54394206093564,16,16,512,8,2.304,15.3,"Yes","Mid","RTX 50","Mid","Alienware",2
+"Acer Nitro 5 Pro AN5P16-74G2 2026 Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX5050)",779.884,6.65914519067531,24,16,1024,8,2.304,16,"Yes","Mid","RTX 50","Entry","Acer",3
+"Asus ROG Strix G16 2026 G615JHR-TS144WS Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5050)",929.403,6.83454244453463,24,16,1024,8,4.096,16,"Yes","Mid","RTX 50","Entry","Asus",7
+"Acer Aspire 7 A715-79G UN.DWCSI.002 Gaming Laptop (Intel Core 7 240H/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",505.088,6.22473267152004,16,16,512,4,2.074,15.6,"No","Mid","Older","Entry","Acer",3
+"HP HyperX OMEN 16 16-ap1010AX Gaming Laptop (AMD Ryzen 7 8745HX/ 16GB RAM/ 1TB SSD/ Win11/ 8GB-RTX 5060)",957.686,6.86451995806425,16,16,1024,8,2.304,16,"Yes","Mid","RTX 50","Mid","HP",3
+"Alienware 15 Gaming Laptop (AMD Ryzen R5 220/ 16GB/ 512GB SSD/ Win 11/ 6GB RTX 3050)",476.804,6.1671055049777,12,16,512,6,2.304,15.3,"Yes","Entry","Older","Entry","Alienware",7
+"Asus TUF Gaming A14 (2026) FA401EA-RG020WS Gaming Laptop (AMD Ryzen AI MAX+ 392/ 32GB/ 1TB SSD/ Win11 Home/ AMD Radeon 8060S)",940.758,6.8466859332907,24,32,1024,0,4.096,14,"Yes","High","Older","Entry","Asus",3
+"Asus Zephyrus G14 2026 Laptop (Intel Core Ultra X9 388H/ 32GB/ 1TB SSD/ Win11Home)",969.813,6.87710326940715,16,32,1024,8,5.184,14,"Yes","High","RTX 50","Mid","Asus",10
+"OneXPlayer Super X 2-in-1 Laptop (AMD Ryzen AI Max+ 395/ 48GB/ 4TB)",727.386,6.58945728573583,32,48,4096,0,5.184,14,"Yes","High","Older","Entry","Other",2
+"Lenovo LOQ 15IAX9 83GS007JLM Gaming Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",525.297,6.26396381692133,12,12,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",3
+"Lenovo LOQ 15IRX9 83DV01ABIN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 4GB RTX3050A)",472.804,6.15868092629299,16,16,512,4,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",8
+"MSI Thin 15 B13UC-125IN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",375.778,5.92899854348819,12,16,512,4,2.074,15.6,"No","Entry","Older","Entry","MSI",2
+"Lenovo LOQ 15IAX9E 83LK006AIN Gaming Laptop (12th Gen Core i5/ 12GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",434.414,6.07399799646136,12,12,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",7
+"Asus ROG Strix G16 G614PH-RV033WS Gaming Laptop (AMD Ryzen 9 8940HX/ 16GB/ 1TB SSD/ Win11/ 8GB RTX 5050 Graph)",945.567,6.85178474756571,32,16,1024,8,2.304,16,"Yes","High","RTX 50","Entry","Asus",3
+"Lenovo LOQ 15ARP9 83JC00EEIN Gaming Laptop (AMD Ryzen 5 7235HS/ 12GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",453.823,6.11770725418171,8,12,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",2
+"Honor MagicBook Pro 16 2025 Hunter Edition Gaming Laptop (Intel Core Ultra 9-285H/ 32GB/ 1TB SSD/ Win11/ 8GB Graphics)",581.908,6.3663123596348,16,32,1024,8,5.898,16,"Yes","High","RTX 50","High","Other",9
+"HP Victus 15-fa1388TX Gaming Laptop (12th Gen Core i5/ 16GB/ 1TB SSD/ Win11/ 4GB Graph)",472.763,6.15859420583843,12,16,1024,4,2.074,15.6,"No","Entry","Older","Entry","HP",9
+"Lenovo LOQ 15ARP9 83JC0031IN Gaming Laptop (AMD Ryzen 5 7235HS/ 12GB/ 512GB SSD/ Win11/ 6GB RTX 3050 Graph)",399.054,5.98909674607832,8,12,512,6,2.074,15.6,"Yes","Entry","Older","Entry","Lenovo",5
+"MSI Crosshair 16 HX Monster Hunter Edition D14VFKG-408IN Gaming Laptop (14th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 8GB RTX4060)",678.857,6.52041050154943,28,16,1024,8,3.686,16,"Yes","Mid","RTX 40","Mid","MSI",10
+"Gigabyte G6X 9KG-43US865SH Gaming Laptop (13th Gen Core i7/ 32GB/ 2TB SSD/ Win11 Home/ 8GB Graph)",727.35,6.58940779221947,20,32,2048,8,2.304,16,"Yes","Mid","RTX 40","Mid","Other",2
+"MSI Thin 15 B12UCX-1696IN Gaming Laptop (12th Gen Core i5/ 8GB/ 512GB SSD/ Win11 Home/ 4GB RTX 2050 Graph)",383.896,5.95037168257242,12,8,512,4,2.074,15.6,"No","Entry","Older","Entry","MSI",4
+"MSI Thin 15 B12UCX-1695IN Gaming Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 4GB RTX 2050 Graph)",383.496,5.9493291905052,12,16,512,4,2.074,15.6,"No","Entry","Older","Entry","MSI",2
+"MSI Thin 15 B13UC-1804IN Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11 Home/ 4GB RTX3050 Graph)",383.86,5.95027790277773,16,16,512,4,2.074,15.6,"No","Mid","Older","Entry","MSI",6
+"MSI Thin 15 B13UCX-1807IN Gaming Laptop (13th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",383.496,5.9493291905052,12,16,512,4,2.074,15.6,"No","Entry","Older","Entry","MSI",3
+"MSI Thin 15 B13UCX-1806IN Gaming Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",381.88,5.94510642312983,16,16,512,4,2.074,15.6,"No","Mid","Older","Entry","MSI",6
+"MSI Thin 15 B12UCX-1694IN Gaming Laptop (12th Gen Core i7/ 16GB/ 512GB SSD/ Win11 Home/ 4GB RTX 2050 Graph)",381.88,5.94510642312983,16,16,512,4,2.074,15.6,"No","Mid","Older","Entry","MSI",3
+"Lenovo LOQ 83DV00HBIN Gaming Laptop (13th Gen Core i7/ 16GB/ 1TB SSD/ Win11/ 6GB Graph)",583.892,6.36971603421944,20,16,1024,6,2.074,15.6,"Yes","Mid","RTX 40","Entry","Lenovo",1
+"Dell Alienware M16 R2 2024 Gaming Laptop (Intel Core Ultra 7 155H / 16GB/ 1TB SSD/ Win 11/ 6GB Graph)",797.482,6.68145926387137,22,16,1024,6,4.096,16,"Yes","Mid","RTX 40","Entry","Dell",6
+"Lenovo IdeaPad Pro 5 83D4002NIN Gaming Laptop (Intel Core Ultra 7 155H/ 16GB/ 1TB SSD/ Win11/ 6GB Graph)",628.344,6.44308778719723,22,16,1024,6,2.621,16,"Yes","Mid","Older","Entry","Lenovo",10
+"MSI Stealth 16 AI Studio A1VGG-057IN Gaming Laptop (Intel Core Ultra 9/ 32GB/ 2TB SSD/ Win11/ 8GB Graph)",1030.429,6.93773049936398,22,32,2048,8,4.096,16,"Yes","High","RTX 40","Mid","MSI",1
+"HP Victus 15-fa1099TX Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",363.655,5.89620561599042,12,16,512,4,2.074,16.1,"No","Entry","Older","Entry","HP",4
+"HP Victus 15-fa1132TX Laptop (12th Gen Core i5/ 8GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",396.428,5.98249443568274,12,8,512,4,2.074,15.6,"No","Entry","Older","Entry","HP",9
+"Dell G15-5520 2023 Laptop (12th Gen Core i5/ 16GB/ 1TB SSD/ Win11 Home/ 4GB Graph)",404.106,6.00167721978415,16,16,1024,4,2.074,15.6,"Yes","Entry","Older","Entry","Dell",1
+"HP Victus 15-fa0998TX Gaming Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11/ 4GB Graph)",448.553,6.10602684620052,12,16,512,4,2.074,15.6,"No","Entry","Older","Entry","HP",7
+"MSI Katana GF66 12UCOK Gaming Laptop (12th Gen Core i7/16GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",452.558,6.11491593172162,16,16,512,4,2.074,15.6,"Yes","Mid","Older","Entry","MSI",2
+"HP Victus 15-fb0107AX Gaming Laptop (Ryzen 7-5800H/ 16GB/ 512GB SSD/ Win11/ 4GB Graph)",445.923,6.10014629137516,16,16,512,4,2.074,15.6,"No","Mid","Older","Entry","HP",7
+"HP Omen 16-n0054AX Gaming Laptop (AMD Ryzen 7 6800H/ 16GB/ 1TB SSD/ Win11/ 6GB Graph)",650.57,6.4778489016942,16,16,1024,6,2.074,16.1,"Yes","Mid","Older","Mid","HP",10
+"Acer Predator Helios 300 PH315-55s Spatial Labs Edition Gaming Laptop (12th Gen Core i9/ 32GB/ 2TB SSD/ Win11/ RTX 3080)",1293.134,7.16482400835959,20,32,2048,8,8.294,15.6,"Yes","High","Older","High","Acer",5
+"MSI Katana GF66 12UC-636IN Gaming Laptop (12th Gen Core i5/ 8GB/ 512GB SSD/ Win11 Home/ 4GB Graph)",374.925,5.92672600596774,16,8,512,4,2.074,15.6,"No","Entry","Older","Entry","MSI",6
+"Asus ROG Strix G17 2022 G713RW-KH110WS Gaming Laptop (AMD Ryzen 9 6900HX/ 16GB/ 1TB SSD/ Win11 Home/ 8GB Graph)",840.499,6.73399576307997,16,16,1024,8,2.074,17.3,"Yes","High","Older","High","Asus",6
+"HP Victus 16-e1062AX Gaming Laptop (AMD Ryzen 5 6600H/ 8GB/ 512GB SSD/ Win11/ 4GB Graph)",379.455,5.93873601272977,12,8,512,4,2.074,16.1,"Yes","Entry","Older","Entry","HP",4
+"MSI Bravo 15 A4DDR-212IN Gaming Laptop (Ryzen 7/ 16GB/ 512GB SSD/ Win10 Home/ 4GB Graph)",353.592,5.86814370607316,16,16,512,4,2.074,15.6,"No","Mid","Older","Entry","MSI",4
+"Dell G7 7500 Gaming Laptop (10th Gen Core i7/ 16GB/ 1TB SSD/ Win10 Home/ 6GB Graph)",686.939,6.5322454964315,12,16,1024,6,2.074,15.6,"No","Mid","Older","Mid","Dell",10
+"Acer Nitro 5 AN515-54 Gaming Laptop (9th Gen Core i5 / 8GB/ 1TB/ Win10 Home/ 4GB Graph)",363.691,5.89630460601726,8,8,1024,4,2.074,15.6,"No","Entry","Older","Entry","Acer",4

@@ -1,0 +1,1216 @@
+---
+title: "Gaming Laptop Prices: Predicting the Price and the Expected Graphics Card"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: show
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+editor: visual
+---
+
+## 3.1 Modelling Problem and Data
+
+### Our thought process
+
+In Project I we studied a dataset of gaming laptops sold online in India. We found that the price goes up strongly with the specs score, and that the graphics card and the processor are the specs most linked to that score. However, Project I only looked at relationships one at a time, and it did not give a buyer a direct answer.
+
+A buyer usually comes with one of two questions. Some buyers already know the specs they want and ask how much the laptop should cost. Other buyers have a budget and ask what they can get for it. The graphics card is the most important part of a gaming laptop, so for the second question we focus on the graphics card level.
+
+So in this project we use the same data to build models that answer both questions. We are allowed to reuse the Project I dataset because it supports a modelling problem, and we checked before Project I that no analyses or code for this dataset were shared online.
+
+Each row is one laptop listing. There are 346 laptops, and we convert the prices from Indian rupees to Omani rials (OMR).
+
+### Modelling questions
+
+1.  **Q1:** How well can we predict a laptop's price from its specifications?
+2.  **Q2:** Given a budget, what graphics card level can a buyer expect?
+
+For Q1 the response is the price, and the explanatory variables are the hardware specs, the processor tier, the graphics card series, the RAM type and the brand. For Q2 the response is the graphics card level (Entry, Mid or High), and the explanatory variable is the price.
+
+```{r}
+# ============================================================
+# Part 1: load the data
+# ============================================================
+
+library(tidyverse)
+library(knitr)
+library(rpart)          # for the decision tree
+library(rpart.plot)     # to draw the decision tree
+# we also use MASS::polr() and brant::brant() for Q2
+# we write MASS:: instead of library(MASS) because MASS has its own select()
+# that stops dplyr's select() from working
+set.seed(5539)
+
+laptops_raw <- read_csv("Gaming_laptop_uncleaned.csv",
+                        col_types = cols(.default = "c"))
+
+dim(laptops_raw)
+glimpse(laptops_raw)
+
+# the variables we use in the models after cleaning
+model_variables <- data.frame(
+  Variable = c("price_omr", "gpu_level",
+               "threads", "ram_gb", "storage_gb", "gpu_memory_gb",
+               "resolution_mp", "screen_inches",
+               "ddr5", "cpu_tier", "gpu_series", "brand"),
+  Role = c("Response (Q1) / explanatory (Q2)", "Response (Q2)",
+           rep("Explanatory (Q1)", 10)),
+  Type = c("Numerical", "Ordinal (Entry < Mid < High)",
+           rep("Numerical", 6),
+           "Binary (Yes / No)", "Ordinal (Entry < Mid < High)",
+           "Ordinal (Older < RTX 40 < RTX 50)", "Nominal"),
+  Description = c(
+    "Laptop price in Omani rial (we model log(price))",
+    "GPU tier: High for RTX x070/x080/x090 families, Mid for RTX x060 or RX 6700S, Entry for the remaining cards",
+    "Number of CPU threads",
+    "RAM in GB",
+    "Storage in GB",
+    "Memory of the graphics card in GB (0 if integrated)",
+    "Screen resolution in megapixels",
+    "Screen size in inches",
+    "Yes if the RAM is DDR5, LPDDR5 or LPDDR5X, No if DDR4",
+    "Processor class: Entry (i5, Ryzen 5), Mid (i7, Ryzen 7), High (i9, Ultra 9, Ryzen 9)",
+    "Graphics card generation",
+    "Laptop brand (brands with fewer than 10 laptops grouped as Other)"
+  )
+)
+
+kable(model_variables, caption = "Variables used in the models", row.names = FALSE)
+```
+
+## 3.2 Data Preparation and Model Specification
+
+### Cleaning the data
+
+We start from the raw file and use the same cleaning as Project I. Then we add three new variables that we need in this project: a short processor name, a clean graphics card name and the RAM type.
+
+Problems we found in the raw data:
+
+1\) missing values: warranty (76), core_threads (28), storage, graphics_card and os (1 each), and the RAM type is not written for 48 laptops
+
+2\) some processor cells have a core count or a GPU name instead of the processor
+
+3\) two storage values say 8 GB and 1 GB but the laptop names say 8 TB and 1 TB
+
+4\) one GPU is written as RTX 3030 which does not exist, and two other graphics cells do not match the laptop
+
+5\) the same brand is written as Asus and ASUS, and the same graphics card is written in many ways
+
+6\) the Ryzen 7 7445HS has 16 threads in some rows and 12 in others
+
+7\) some laptops are much more expensive than the rest (outliers)
+
+**Why warranty is removed:** The warranty field is missing in 76 of the 346 listings (about 22%). We check a simple price model with and without warranty, and the coefficient changes little. Warranty is also not part of our questions, so we remove the column but keep all the laptops.
+
+**Missing hardware details:** For the GPU memory, the threads and the RAM type we fill the missing values from the processor or graphics card model, from other laptops of the same model, or from the manufacturer's website. We do not use the mean, because a value like 19.3 threads does not exist. Where the source gives no reliable screen size, resolution or storage, we leave the value missing, and those few laptops are removed only from the model data.
+
+```{r}
+# ------------------------------------------------------------
+# Step 1: missing values
+# ------------------------------------------------------------
+# we count the missing values in every column to see which columns need attention
+
+missing_summary <- data.frame(
+  Variable = names(laptops_raw),
+  Missing  = colSums(is.na(laptops_raw)),
+  Percent  = round(colMeans(is.na(laptops_raw)) * 100, 1)
+)
+
+kable(missing_summary, row.names = FALSE,
+      caption = "Number and percent of missing values in each original column")
+
+# bar chart of the missing values
+ggplot(missing_summary, aes(x = reorder(Variable, Missing), y = Missing)) +
+  geom_col(fill = "steelblue") +
+  coord_flip() +
+  labs(x = "Variable", y = "Number of missing values",
+       title = "Missing values in the original dataset") +
+  theme_minimal()
+
+
+# ------------------------------------------------------------
+# Step 2: turn the text into numbers
+# ------------------------------------------------------------
+# all columns are text so we take the numbers out and give each new variable a clear name
+# we change the price to Omani rial so it is easier for us to read
+# this only changes the units and does not change any result
+
+# exchange rate: 1 OMR = 247.46 INR
+# source: xe.com mid-market rate on 31 October 2026
+omr_rate <- 247.46
+
+laptops <- laptops_raw |>
+  transmute(
+    # keep the full name because we use it to find missing information
+    name = name,
+
+    # keep warranty for now because we check it in Step 3
+    warranty = warranty,
+
+    # brand is the first word of the name
+    # we write Asus the same way every time and keep Red Magic as two words
+    brand = factor(case_when(
+      str_detect(name, regex("^Red Magic\\b", ignore_case = TRUE)) ~ "Red Magic",
+      str_detect(name, regex("^Asus\\b", ignore_case = TRUE)) ~ "Asus",
+      TRUE ~ str_extract(name, "^\\S+")
+    )),
+
+    # "59Spec Score" -> 59
+    specs_score = as.numeric(str_extract(specs_score, "\\d+")),
+
+    # "₹1,32,000" -> remove everything that is not a digit -> 132000 INR -> OMR
+    price_omr = round(as.numeric(str_remove_all(price, "[^0-9]")) / omr_rate, 3),
+
+    # "10 Cores (6P + 4E), 16 Threads" -> 16
+    threads = as.numeric(str_extract(core_threads, "\\d+(?=\\s*Threads)")),
+
+    # "16 GB DDR5 RAM" -> 16
+    ram_gb = as.numeric(str_extract(ram, "\\d+(?=\\s*GB)")),
+
+    # "512 GB SSD" -> 512 and "1 TB SSD" -> 1024
+    # two values do not match their laptop names:
+    # "8 GB SSD" but the name says 8TB and "1 GB SSD" but the name says 1TB
+    # we fix only these two using the size written in the name
+    storage_gb = case_when(
+      storage == "8 GB SSD" &
+        str_detect(name, regex("\\b8\\s*TB\\s*SSD\\b", ignore_case = TRUE)) ~ 8192,
+      storage == "1 GB SSD" &
+        str_detect(name, regex("\\b1\\s*TB\\s*SSD\\b", ignore_case = TRUE)) ~ 1024,
+      str_detect(storage, "\\bTB\\b") ~ as.numeric(str_extract(storage, "^\\d+")) * 1024,
+      str_detect(storage, "\\bGB\\b") ~ as.numeric(str_extract(storage, "^\\d+")),
+      TRUE ~ NA_real_
+    ),
+
+    # "6 GB NVIDIA GeForce RTX 4050" -> 6
+    # the 11 missing values are filled in Step 4
+    gpu_memory_gb = as.numeric(str_extract(graphics_card, "^\\s*\\d+(?=\\s*GB)")),
+
+    # "15.6 inches, 1920 x 1080 pixels" -> 15.6
+    screen_inches = as.numeric(str_extract(display_size,
+                                           "\\d+(?:\\.\\d+)?(?=\\s*inches)")),
+
+    # width x height in pixels -> megapixels
+    resolution_mp = round(
+      as.numeric(str_match(display_size, "(\\d{3,4})\\s*x\\s*(\\d{3,4})")[, 2]) *
+      as.numeric(str_match(display_size, "(\\d{3,4})\\s*x\\s*(\\d{3,4})")[, 3]) / 1000000,
+      3
+    ),
+
+    # remove the extra space in "Windows 11  OS"
+    # os is almost constant (339 laptops have Windows 11) so we do not use it later
+    os = factor(str_squish(os))
+  )
+
+# check the new variables
+summary(laptops$price_omr)
+summary(laptops$specs_score)
+table(laptops$os, useNA = "ifany")
+
+# missing values in the new variables
+colSums(is.na(laptops))
+
+
+# ------------------------------------------------------------
+# Step 3: warranty (sensitivity check, then remove the column)
+# ------------------------------------------------------------
+# warranty is missing for 22% of the laptops and it is not part of our questions
+# deleting 76 laptops would reduce the sample and could introduce bias
+# if the missing warranty information is related to prices
+# sensitivity check: we fit a simple price model without and with warranty
+# and see if the main coefficient changes
+# missing warranty becomes its own group "Not stated" so we keep all laptops
+
+laptops <- laptops |>
+  mutate(warranty_group = if_else(is.na(warranty), "Not stated",
+                                  str_extract(warranty, "\\d+ Year")))
+
+table(laptops$warranty_group, useNA = "ifany")
+
+# price and specs score without and with warranty
+check_without <- lm(log(price_omr) ~ specs_score, data = laptops)
+check_with    <- lm(log(price_omr) ~ specs_score + warranty_group, data = laptops)
+
+warranty_check <- data.frame(
+  Coefficient      = "specs_score",
+  Without_warranty = coef(check_without)["specs_score"],
+  With_warranty    = coef(check_with)["specs_score"],
+  row.names = NULL
+)
+warranty_check$Change <- warranty_check$With_warranty - warranty_check$Without_warranty
+
+kable(warranty_check, digits = 4, row.names = FALSE,
+      caption = "Specs score coefficient with and without warranty")
+
+# the coefficient changes little when warranty_group is included
+# this is only a sensitivity check, not proof that warranty is irrelevant
+# warranty is outside our questions and 22% of values are missing
+# so we remove the warranty COLUMN and keep all 346 laptops
+laptops <- laptops |> select(-warranty, -warranty_group)
+
+
+# ------------------------------------------------------------
+# Step 4: fill the 11 missing GPU memory values
+# ------------------------------------------------------------
+# gpu_memory_gb means memory that belongs only to the graphics card
+# 9 laptops use integrated graphics which share the normal RAM so they get 0 GB
+# source: https://www.intel.com/content/www/us/en/support/articles/000057824.html
+# 2 laptops have a real graphics card but the value was missing or wrong:
+# HP Victus: the name says RTX 3050 and the graphics column says RTX 4050
+#            but both have 6 GB in this HP laptop
+# Acer Predator: the graphics column says RTX 3030 which does not exist
+#                the name shows RTX 3080 and Acer lists 8 GB
+
+# number of missing GPU memory values before filling (should be 11)
+sum(is.na(laptops$gpu_memory_gb))
+
+gpu_vram_lookup <- data.frame(
+  Model = c(
+    "15-fb3125AX", "A514-56M", "15-fc0761AU", "15-fc0837AU",
+    "GZ302EA-RU520WS", "83D2001GIN", "83SG0017IN",
+    "HT7407NA-SN024WS", "FA401EA-RG020WS",
+    "OneXPlayer Super X", "PH315-55s Spatial Labs"
+  ),
+  Dedicated_VRAM_GB = c(6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8),
+  Reason = c(
+    "RTX 3050/4050: 6 GB; the two columns disagree",
+    "Intel Iris Xe: integrated",
+    "AMD Radeon: integrated",
+    "AMD Radeon: integrated",
+    "Radeon 8060S: integrated",
+    "Intel Arc: integrated",
+    "Radeon 880M: integrated",
+    "Adreno: integrated",
+    "Radeon 8060S: integrated",
+    "Radeon 8060S: integrated",
+    "RTX 3080: 8 GB; RTX 3030 is a typo"
+  ),
+  Source = c(
+    "HP Support", "Acer", "HP Support", "HP Support",
+    "ASUS", "Lenovo", "Lenovo PSREF", "ASUS",
+    "ASUS", "ONEXPLAYER", "Acer"
+  ),
+  Source_URL = c(
+    "https://support.hp.com/nz-en/document/ish_11678529-11678592-16",
+    "https://store.acer.com/en-us/aspire-5-laptop-a514-56m-576d",
+    "https://support.hp.com/za-en/document/ish_7412013-7412050-16",
+    "https://support.hp.com/za-en/document/ish_7412013-7412050-16",
+    "https://rog.asus.com/uk/laptops/rog-flow/rog-flow-z13-2025/spec/",
+    "https://store.lenovo.com/in/en/nb-ip-pro-5-14imh9-ult9-32g-1t-11s-83d2001gin-1105.html",
+    "https://psref.lenovo.com/Detail/ideapad_pro_5_14agp11?M=83SG0017IN",
+    "https://www.asus.com/sa-en/laptops/for-creators/proart/proart-pz14-ht7407/techspec/",
+    "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a14-2026-fa401ea/techspec/",
+    "https://onexplayerstore.com/pages/super-x-preview",
+    "https://store.acer.com/en-gb/predator-helios-300-gaming-laptop-ph315-55s-black"
+  ),
+  stringsAsFactors = FALSE
+)
+
+# fill each missing value
+# each model code must match exactly one laptop with missing GPU memory
+for (i in seq_len(nrow(gpu_vram_lookup))) {
+  model_rows <- str_detect(laptops$name, fixed(gpu_vram_lookup$Model[i]))
+  if (sum(model_rows) != 1 || !is.na(laptops$gpu_memory_gb[model_rows])) {
+    stop(paste("GPU row not found exactly once:", gpu_vram_lookup$Model[i]))
+  }
+  laptops$gpu_memory_gb[model_rows] <- gpu_vram_lookup$Dedicated_VRAM_GB[i]
+}
+
+kable(gpu_vram_lookup |> select(Model, Dedicated_VRAM_GB, Reason, Source),
+      caption = "Sources used to fill the missing GPU memory",
+      row.names = FALSE)
+
+# check: no missing GPU memory and no laptop removed
+sum(is.na(laptops$gpu_memory_gb))
+stopifnot(nrow(laptops) == nrow(laptops_raw),
+          sum(is.na(laptops$gpu_memory_gb)) == 0)
+
+
+# ------------------------------------------------------------
+# Step 5: fill the missing threads
+# ------------------------------------------------------------
+# 42 laptops have no threads: 28 empty cells and 14 cells with cores but no threads
+
+# number of missing threads (should be 42)
+sum(is.na(laptops$threads))
+
+# ---- 5a: check that threads is linked to price ----
+# we use only the 304 laptops that already have threads
+
+# Spearman correlation (main test)
+# we use Spearman because price is right skewed with outliers
+# and threads only takes a few values (12, 16, 20, 24, 32)
+# Spearman uses ranks so outliers do not distort it
+# and it only needs price to go up when threads go up (not a straight line)
+# exact = FALSE because many laptops have the same threads (ties)
+# so R uses an approximate p-value
+spearman_test <- cor.test(laptops$price_omr, laptops$threads,
+                          method = "spearman", exact = FALSE)
+spearman_test
+
+# Pearson on price and on log price for comparison
+pearson_raw <- cor.test(laptops$price_omr, laptops$threads, method = "pearson")
+pearson_log <- cor.test(log(laptops$price_omr), laptops$threads, method = "pearson")
+
+# put the three results in one table
+correlation_table <- data.frame(
+  Method      = c("Spearman (price, threads)",
+                  "Pearson (price, threads)",
+                  "Pearson (log price, threads)"),
+  Correlation = c(spearman_test$estimate,
+                  pearson_raw$estimate,
+                  pearson_log$estimate),
+  P_value     = c(spearman_test$p.value,
+                  pearson_raw$p.value,
+                  pearson_log$p.value)
+)
+
+kable(correlation_table, digits = 3, row.names = FALSE,
+      caption = "Correlation between price and threads (304 laptops with threads)")
+
+# scatterplot of price and threads
+ggplot(laptops, aes(x = threads, y = price_omr)) +
+  geom_jitter(width = 0.3, alpha = 0.6) +
+  labs(x = "Number of threads", y = "Price (OMR)",
+       title = "Price and number of threads") +
+  theme_minimal()
+
+# Findings:
+# - Spearman rho is about 0.68 with p-value < 0.001
+#   so there is a strong positive and significant relationship:
+#   laptops with more threads tend to cost more
+# - Pearson on the raw price is lower (about 0.50) because the outliers
+#   and the skew weaken it
+# - Pearson on log price is about 0.60, closer to Spearman,
+#   because the log reduces the effect of the expensive laptops
+# - this shows the outliers affect Pearson, so Spearman was the right choice
+# - all three methods give a positive and significant result,
+#   so our conclusion does not depend on the method
+# - threads is clearly linked to price, so we keep it
+#   and fill its missing values instead of deleting the variable
+
+# ---- 5b: how we fill the missing threads ----
+# we do NOT use the mean or the median:
+#   threads is a fixed fact of each processor model
+#   a mean like 19.3 threads does not exist for any processor
+# we do NOT delete the 42 laptops because that is 12% of the data
+# so we find the true threads from the processor model of each laptop:
+#   if the same processor has a value in our data we use it
+#   if not we look it up on the manufacturer or review websites
+
+# ---- 5c: fix the wrong Ryzen 7 7445H values ----
+# the data says 16 threads in 10 rows and 12 in 2 rows (inconsistent)
+# AMD says this processor has 6 cores and 12 threads
+# source: https://www.amd.com/en/products/processors/laptop/ryzen/7000-series/amd-ryzen-7-7445hs.html
+ryzen_7445 <- str_detect(laptops$name, "7445H")
+sum(ryzen_7445)   # should be 13
+laptops$threads[ryzen_7445] <- 12
+
+# missing threads after the Ryzen fix (should be 41)
+sum(is.na(laptops$threads))
+
+# ---- 5d: fill the rest from the processor model ----
+threads_lookup <- data.frame(
+  Pattern = c("290HX Plus", "275HX", "Ryzen 9 8940HX", "8745HX",
+              "HX 370|370HX", "Ryzen AI 9 465", "Z2 Extreme", "X9 388H",
+              "Core 7 230H", "Ryzen 7 155", "14th Gen Core i5",
+              "13th Gen Core i7", "Razer Blade 14 2025"),
+  Threads = c(24, 24, 32, 16, 24, 20, 16, 16, 16, 12, 20, 20, 20),
+  Source = c("same processor in our data",
+             "same processor in our data",
+             "AMD / notebookcheck.net",
+             "AMD Ryzen 8000 HX guide",
+             "laptopmedia.com",
+             "same processor in our data",
+             "amd.com",
+             "notebookcheck.it",
+             "notebookcheck.net",
+             "amd.com",
+             "i5-14500HX: 14 cores and 20 threads",
+             "13th gen i7 HX: 14 cores (6P + 8E) and 20 threads",
+             "microcenter.com: Ryzen AI 9 365")
+)
+
+kable(threads_lookup, caption = "Sources used to fill the missing threads")
+
+# fill only the laptops that still have missing threads
+for (i in seq_len(nrow(threads_lookup))) {
+  rows_to_fill <- is.na(laptops$threads) &
+                  str_detect(laptops$name, threads_lookup$Pattern[i])
+  laptops$threads[rows_to_fill] <- threads_lookup$Threads[i]
+}
+
+# ---- 5e: check ----
+# no missing threads now (should be 0)
+# if any value is still missing, R stops with an error
+sum(is.na(laptops$threads))
+stopifnot(sum(is.na(laptops$threads)) == 0)
+
+
+# ------------------------------------------------------------
+# Step 6: processor name
+# ------------------------------------------------------------
+# we want a short processor name like "13th Gen Intel Core i5"
+# because the exact model (13420H, 13450HX ...) gives too many groups
+
+# small function to remove hidden characters and extra spaces
+clean_text <- function(x) {
+  str_squish(str_remove_all(x, "\u200e|\u00ae|\u2122"))
+}
+
+# some processor cells have a core count or a GPU name instead of the processor
+# so for those laptops we read the processor from the laptop name
+# (the first part inside the brackets, before the first "/")
+proc_cell  <- clean_text(laptops_raw$processor)
+proc_ok    <- coalesce(str_detect(proc_cell,
+                                  "Ryzen|Snapdragon|Core\\s+(i[3579]|Ultra|[3579]\\b)"),
+                       FALSE)
+proc_text  <- if_else(proc_ok, proc_cell,
+                      str_match(clean_text(laptops_raw$name), "\\(([^/]+)/")[, 2])
+
+sum(!proc_ok)   # laptops where we used the name
+
+# turns 13 into "13th", 2 into "2nd" ...
+ordinal_suffix <- function(n) {
+  n <- as.numeric(n)
+  if (n %% 100 %in% 11:13) return(paste0(n, "th"))
+  paste0(n, switch(as.character(n %% 10), "1" = "st", "2" = "nd", "3" = "rd", "th"))
+}
+
+# turns the full processor text into a short name
+processor_name <- function(s) {
+  if (is.na(s)) return(NA_character_)
+
+  if (str_detect(s, regex("Snapdragon", ignore_case = TRUE))) return("Qualcomm Snapdragon X2 Elite")
+  if (str_detect(s, regex("Ryzen AI Max", ignore_case = TRUE))) return("AMD Ryzen AI Max+")
+
+  # AMD Ryzen AI chips: "AMD Ryzen AI 9 465" -> "AMD Ryzen AI 9"
+  if (str_detect(s, regex("Ryzen", ignore_case = TRUE)) && str_detect(s, "\\bAI\\b")) {
+    return(paste("AMD Ryzen AI", str_match(s, "Ryzen\\s+(?:AI\\s+)?([3579])")[1, 2]))
+  }
+  if (str_detect(s, "Z2 Extreme")) return("AMD Ryzen Z2 Extreme")
+
+  # other AMD Ryzen chips
+  # 4 digit model: the first digit is the generation, "7445H" -> "7th Gen AMD Ryzen 7"
+  # 3 digit model: newer naming, "260" -> "AMD Ryzen 7 200 Series"
+  m <- str_match(s, "Ryzen\\s+([3579])\\b(?:\\s+(\\d{3,4}))?")
+  if (!is.na(m[1, 1])) {
+    level <- m[1, 2]
+    model <- m[1, 3]
+    if (!is.na(model) && nchar(model) == 4) {
+      return(paste(ordinal_suffix(substr(model, 1, 1)), "Gen AMD Ryzen", level))
+    }
+    if (!is.na(model) && nchar(model) == 3) {
+      return(paste0("AMD Ryzen ", level, " ", substr(model, 1, 1), "00 Series"))
+    }
+    return(paste("AMD Ryzen", level))
+  }
+
+  # Intel Core Ultra: "Intel Core Ultra 9 275HX" -> "Intel Core Ultra 9"
+  m <- str_match(s, "Core\\s+Ultra\\s+(X?\\d)")
+  if (!is.na(m[1, 1])) return(paste("Intel Core Ultra", m[1, 2]))
+
+  # "Intel Core 9 290HX Plus" is written without "Ultra" but it is a Core Ultra 9
+  if (str_detect(s, "Core\\s+9\\s+290HX")) return("Intel Core Ultra 9")
+
+  # Intel Core i3/i5/i7/i9
+  # we use the generation written in the text, and if it is missing
+  # we take it from the model number ("14900HX" -> 14th, "9750H" -> 9th)
+  m <- str_match(s, "Core\\s+i([3579])")
+  if (!is.na(m[1, 1])) {
+    gen <- str_match(s, "(\\d+)(?:st|nd|rd|th)\\s+Gen")[1, 2]
+    if (is.na(gen)) {
+      model <- str_match(s, "i[3579][\\s-]*(\\d{4,5})")[1, 2]
+      gen <- if (nchar(model) == 5 || substr(model, 1, 1) == "1") substr(model, 1, 2) else substr(model, 1, 1)
+    }
+    return(paste(ordinal_suffix(gen), "Gen Intel Core", paste0("i", m[1, 2])))
+  }
+
+  # new Intel Core 5/7 chips have no generation
+  # (the data says "5th Gen" or "14th Gen" for some of them, which is wrong)
+  m <- str_match(s, "Core\\s+([3579])\\b")
+  if (!is.na(m[1, 1])) return(paste("Intel Core", m[1, 2]))
+
+  NA_character_
+}
+
+laptops$processor <- map_chr(proc_text, processor_name)
+
+sum(is.na(laptops$processor))   # should be 0
+stopifnot(sum(is.na(laptops$processor)) == 0)
+kable(count(laptops, processor, sort = TRUE),
+      caption = "Processor names after cleaning")
+
+
+# ------------------------------------------------------------
+# Step 7: graphics card name
+# ------------------------------------------------------------
+# the same card is written in many ways, for example
+# "6 GB NVIDIA GEFORCE RTX 4050" and "NVIDIA® GeForce RTX 4050"
+# so we write every card as "NVIDIA RTX 4050"
+
+# laptops where the graphics column is missing, wrong or an integrated GPU
+gpu_fix <- data.frame(
+  Model = c("15-fb3125AX", "PH315-55s", "GA503RM", "A514-56M", "83D2001GIN",
+            "15-fc0761AU", "15-fc0837AU", "83SG0017IN", "GZ302EA", "FA401EA",
+            "OneXPlayer Super X", "HT7407NA"),
+  GPU = c("NVIDIA RTX 3050", "NVIDIA RTX 3080", "NVIDIA RTX 3060",
+          "Intel Iris Xe (integrated)", "Intel Arc (integrated)",
+          "AMD Radeon (integrated)", "AMD Radeon (integrated)",
+          "AMD Radeon 880M (integrated)", "AMD Radeon 8060S (integrated)",
+          "AMD Radeon 8060S (integrated)", "AMD Radeon 8060S (integrated)",
+          "Qualcomm Adreno (integrated)"),
+  Reason = c("graphics column says RTX 4050 but the name says RTX 3050 (91mobiles: RTX 3050)",
+             "RTX 3030 does not exist, the name shows RTX 3080",
+             "column says AMD Radeon, Asus spec sheet lists RTX 3060",
+             rep("integrated graphics (see Step 4)", 9))
+)
+
+gpu_name_clean <- function(name, card) {
+  # first check if this laptop is in the fix table
+  for (i in seq_len(nrow(gpu_fix))) {
+    if (str_detect(name, fixed(gpu_fix$Model[i]))) return(gpu_fix$GPU[i])
+  }
+  card <- clean_text(card)
+
+  # NVIDIA cards: "RTX 4050", "RTX 5070 Ti", "RTX 3050 A", "GTX 1650"
+  m <- str_match(card, regex("(RTX|GTX)\\s*(?:RTX\\s*)?(\\d{4})\\s*(R?Ti|A)?\\b",
+                             ignore_case = TRUE))
+  if (!is.na(m[1, 1])) {
+    suffix <- tolower(coalesce(m[1, 4], ""))
+    extra  <- if (str_detect(suffix, "ti")) " Ti" else if (suffix == "a") " A" else ""
+    return(paste0("NVIDIA ", toupper(m[1, 2]), " ", m[1, 3], extra))
+  }
+
+  # AMD cards: "AMD Radeon RX 6500M"
+  m <- str_match(card, "RX\\s*(\\d{4}[MS]?)")
+  if (!is.na(m[1, 1])) return(paste("AMD Radeon RX", m[1, 2]))
+
+  NA_character_
+}
+
+laptops$gpu_name <- map2_chr(laptops_raw$name, laptops_raw$graphics_card, gpu_name_clean)
+
+sum(is.na(laptops$gpu_name))   # should be 0
+stopifnot(sum(is.na(laptops$gpu_name)) == 0)
+kable(gpu_fix, caption = "Graphics cards we fixed by hand", row.names = FALSE)
+kable(count(laptops, gpu_name, sort = TRUE),
+      caption = "Graphics card names after cleaning")
+
+
+# ------------------------------------------------------------
+# Step 8: RAM type
+# ------------------------------------------------------------
+# "16 GB DDR5 RAM" -> "DDR5", "32 GB LPDDR5x RAM" -> "LPDDR5X"
+laptops$ram_type <- toupper(str_extract(clean_text(laptops_raw$ram),
+                                        regex("(LP)?DDR\\d+X?", ignore_case = TRUE)))
+laptops$ram_type[is.na(laptops$ram_type)] <- "Not stated"
+
+table(laptops$ram_type)   # 48 laptops do not say the RAM type
+
+# how we fill the 48 missing RAM types:
+# 1) the most common RAM type in laptops of the same series
+#    (first two words of the name, like "HP Victus") with the same processor
+# 2) if there is no clear answer, the most common type with the same processor
+# 3) if no other laptop has that processor, the type the processor supports
+#    (for example the i7-9750H only supports DDR4)
+
+series <- str_to_lower(word(clean_text(laptops$name), 1, 2))
+known  <- laptops$ram_type != "Not stated"
+
+ram_by_processor <- data.frame(
+  Pattern = c("275HX", "288V", "Z2 Extreme", "9750H", "8745HX", "X9 388H", "AI AI"),
+  RAM     = c("DDR5", "LPDDR5X", "LPDDR5X", "DDR4", "DDR5", "LPDDR5X", "LPDDR5X"),
+  Reason  = c("the 6 other Core Ultra 9 275HX laptops use DDR5",
+              "Core Ultra 200V chips only use LPDDR5X",
+              "Ryzen Z2 Extreme only supports LPDDR5X",
+              "the i7-9750H only supports DDR4",
+              "Ryzen 8045HX chips only support DDR5",
+              "the other Zephyrus G14 laptops with Core Ultra use LPDDR5X",
+              "all Ryzen AI 9 laptops in the data use LPDDR5X")
+)
+
+fill_method <- c()
+for (i in which(!known)) {
+  # 1) same series and same processor
+  same   <- laptops$ram_type[known & proc_text == proc_text[i] & series == series[i]]
+  counts <- sort(table(same), decreasing = TRUE)
+  if (length(counts) == 1 || (length(counts) > 1 && counts[1] > counts[2])) {
+    laptops$ram_type[i] <- names(counts)[1]
+    fill_method <- c(fill_method, "same series and processor")
+    next
+  }
+  # 2) same processor
+  same <- laptops$ram_type[known & proc_text == proc_text[i]]
+  if (length(same) > 0) {
+    laptops$ram_type[i] <- names(sort(table(same), decreasing = TRUE))[1]
+    fill_method <- c(fill_method, "same processor")
+    next
+  }
+  # 3) what the processor supports
+  k <- which(str_detect(proc_text[i], fixed(ram_by_processor$Pattern)))[1]
+  laptops$ram_type[i] <- ram_by_processor$RAM[k]
+  fill_method <- c(fill_method, "processor support")
+}
+
+table(fill_method)          # how each missing value was filled
+table(laptops$ram_type)     # no "Not stated" left
+stopifnot(sum(laptops$ram_type == "Not stated") == 0)
+kable(ram_by_processor, caption = "RAM types filled from the processor", row.names = FALSE)
+
+
+# ------------------------------------------------------------
+# Step 9: outliers
+# ------------------------------------------------------------
+# IQR rule: a price is an outlier if it is more than 1.5 IQR above Q3 or below Q1
+
+q1_price    <- quantile(laptops$price_omr, 0.25)
+q3_price    <- quantile(laptops$price_omr, 0.75)
+iqr_price   <- q3_price - q1_price
+upper_bound <- q3_price + 1.5 * iqr_price
+
+upper_bound                                 # about 1372 OMR
+sum(laptops$price_omr > upper_bound)        # about 35 laptops
+
+# boxplot of the price on the normal and the log scale
+ggplot(laptops, aes(y = price_omr)) +
+  geom_boxplot(fill = "lightblue") +
+  labs(title = "Boxplot of laptop prices", y = "Price (OMR)") +
+  theme_minimal()
+
+ggplot(laptops, aes(y = price_omr)) +
+  geom_boxplot(fill = "lightblue") +
+  scale_y_log10() +
+  labs(title = "Boxplot of laptop prices on a log scale",
+       y = "Price (OMR, log scale)") +
+  theme_minimal()
+
+# we do NOT delete the outliers because they are real high-end laptops
+# We model log(price) and examine the largest held-out prediction errors in Section 3.4.
+
+
+# ------------------------------------------------------------
+# The clean data
+# ------------------------------------------------------------
+laptops <- laptops |>
+  select(name, brand, specs_score, price_omr, processor, threads,
+         ram_gb, ram_type, storage_gb, gpu_name, gpu_memory_gb,
+         screen_inches, resolution_mp)
+
+cleaned_variables <- data.frame(
+  Variable    = names(laptops),
+  Actual_type = vapply(laptops, function(x) class(x)[1], character(1)),
+  Missing     = colSums(is.na(laptops))
+)
+kable(cleaned_variables, caption = "Variables after cleaning", row.names = FALSE)
+
+nrow(laptops)   # still 346 laptops
+# remaining missing values: storage_gb (1), screen_inches (1), resolution_mp (3)
+```
+
+### Data for the models
+
+Before fitting the models we make a few more changes:
+
+-   We remove the one Qualcomm laptop, because it is the only laptop of its kind.
+-   We group the processors into three tiers and the graphics cards into three series. With 38 processor names and 30 graphics card names, the model would need too many coefficients for 340 laptops.
+-   We make the RAM type binary (DDR5 or not), because LPDDR5 has only one laptop.
+-   We group the brands with fewer than 10 laptops as "Other". With very small brands, a brand could be missing from the training part in the cross-validation, and R gives an error.
+-   We create `gpu_level` for Q2 from the class of the graphics card. We use the class (x050, x060, x070 and above) and not the GPU memory, because an RTX 3050 and an RTX 4050 can both have 6 GB.
+-   We leave out the specs score, because the website builds it from the same specs.
+-   We remove the few laptops with a missing spec, because the models need complete rows.
+
+```{r}
+# ============================================================
+# Part 2: data for the models
+# ============================================================
+
+model_data <- laptops |>
+  # the only Qualcomm laptop
+  filter(!str_detect(processor, "Qualcomm")) |>
+  mutate(
+    log_price = log(price_omr),
+
+    # DDR5, LPDDR5 and LPDDR5X are the new RAM types, DDR4 is the old one
+    ddr5 = factor(if_else(ram_type == "DDR4", "No", "Yes")),
+
+    # processor tier
+    cpu_tier = case_when(
+      str_detect(processor, "i9|Ultra (9|X9)|Ryzen (AI )?9|AI Max|Z2") ~ "High",
+      str_detect(processor, "i7|Core 7|Ultra 7|Ryzen (AI )?7") ~ "Mid",
+      TRUE ~ "Entry"),
+    cpu_tier = factor(cpu_tier, levels = c("Entry", "Mid", "High")),
+
+    # graphics card series (generation)
+    gpu_series = case_when(
+      str_detect(gpu_name, "RTX 50") ~ "RTX 50",
+      str_detect(gpu_name, "RTX 40") ~ "RTX 40",
+      TRUE ~ "Older"),
+    gpu_series = factor(gpu_series, levels = c("Older", "RTX 40", "RTX 50")),
+
+    # graphics card level for Q2
+    # High: x070, x080, x090   Mid: x060 and RX 6700S   Entry: the rest
+    gpu_level = case_when(
+      str_detect(gpu_name, "RTX \\d0(7|8|9)0") ~ "High",
+      str_detect(gpu_name, "RTX \\d060|RX 6700S") ~ "Mid",
+      TRUE ~ "Entry"),
+    gpu_level = factor(gpu_level, levels = c("Entry", "Mid", "High"), ordered = TRUE),
+
+    # brands with fewer than 10 laptops become "Other"
+    brand = fct_lump_min(factor(brand), min = 10, other_level = "Other"),
+    # lenovo has the most laptops so we compare the other brands with it
+    brand = relevel(brand, ref = "Lenovo")
+  ) |>
+  select(name, price_omr, log_price, threads, ram_gb, storage_gb, gpu_memory_gb,
+         resolution_mp, screen_inches, ddr5, cpu_tier, gpu_series, gpu_level, brand) |>
+  na.omit()
+
+nrow(model_data)   # laptops used in the models
+table(model_data$cpu_tier)
+table(model_data$gpu_series)
+table(model_data$gpu_level)
+table(model_data$brand)
+
+# log(price): in Project I the price was right skewed
+ggplot(model_data, aes(x = log_price)) +
+  geom_histogram(bins = 25, fill = "steelblue", color = "white") +
+  labs(title = "Distribution of log(price)",
+       x = "log(Price in OMR)", y = "Number of laptops") +
+  theme_minimal()
+
+# price by graphics card level (for Q2)
+ggplot(model_data, aes(x = gpu_level, y = price_omr, fill = gpu_level)) +
+  geom_boxplot() +
+  labs(title = "Price by graphics card level",
+       x = "Graphics card level", y = "Price (OMR)") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+# correlation between the numerical specs
+numeric_specs <- model_data |>
+  select(threads, ram_gb, storage_gb, gpu_memory_gb, resolution_mp, screen_inches)
+kable(round(cor(numeric_specs), 2), caption = "Correlation between the numerical specs")
+
+# what we found:
+# - log(price) is much more symmetric than the price, with only a small tail
+#   on the right (the very expensive laptops), so the log was a good choice
+# - Entry laptops cost about 465 OMR (median), Mid about 808 OMR and High about 1443 OMR,
+#   so a better graphics card goes with a higher price, but the Entry and Mid boxes
+#   overlap (some Mid laptops cost less than some Entry laptops)
+# - the highest correlation is 0.78 between ram_gb and storage_gb,
+#   and ram_gb is also linked to gpu_memory_gb (0.71): expensive laptops have
+#   more of everything, so it is hard for the model to separate RAM from the others
+```
+
+### The models and why we chose them
+
+**Q1, Model 1: multiple linear regression on log(price).** This is a statistical model. We use log(price) because the price is right skewed (Project I), and because with the log each coefficient becomes a percent change. For example, a coefficient of 0.05 for GPU memory means that each extra GB is linked to about 5% higher price when the other variables stay the same. The model assumes:
+
+1.  a linear relationship between log(price) and each numerical variable
+2.  independent observations (each laptop is a different listing)
+3.  constant variance of the residuals
+4.  normal residuals
+5.  no strong multicollinearity between the explanatory variables (we check the correlation table in Part 2)
+
+**Q1, Model 2: regression tree.** The tree asks one question at a time about the specifications. At each node it selects the split that gives the greatest reduction in the sum of squared log-price errors. Each final group predicts its mean log price. Applying `exp()` gives the geometric mean price in OMR for that group. The tree can capture abrupt changes, although two laptops in the same final group receive the same prediction. Both Q1 models use the same candidate predictors.
+
+**Q2: ordinal logistic regression.** The graphics card levels are ordered from Entry to Mid to High. We use log price to estimate the probability of each level and predict the level with the largest probability. The **proportional odds** assumption gives log price one common slope for two comparisons: Mid or High versus Entry, and High versus Entry or Mid. We assess this assumption with the Brant test and compare the ordinal model with a more flexible multinomial model.
+
+## 3.3 Model Fitting, Assumptions and Diagnostics
+
+### Q1, Model 1: linear regression
+
+```{r}
+# ============================================================
+# Part 3: Q1 linear regression
+# ============================================================
+
+# we save the formula once and use it for both Q1 models
+q1_formula <- log_price ~ threads + ram_gb + storage_gb + gpu_memory_gb +
+  resolution_mp + screen_inches + ddr5 + cpu_tier + gpu_series + brand
+
+model_lm <- lm(q1_formula, data = model_data)
+summary(model_lm)
+
+lm_table <- data.frame(
+  Term     = names(coef(model_lm)),
+  Estimate = coef(model_lm),
+  confint(model_lm),
+  P_value  = summary(model_lm)$coefficients[, 4]
+)
+kable(lm_table, digits = 4, row.names = FALSE,
+      col.names = c("Term", "Estimate", "Lower 95%", "Upper 95%", "p-value"),
+      caption = "Linear regression coefficients (response = log price)")
+
+# what we found:
+# - R squared is 0.893 and adjusted R squared is 0.887, so the variables
+#   explain about 89% of the variation in log(price)
+# - the F-test p-value is < 2.2e-16, so the variables together explain log price
+# - the significant variables (p < 0.05) are threads, storage, GPU memory,
+#   resolution, screen size, CPU tier (Mid and High), GPU series (RTX 40 and RTX 50),
+#   and the brands MSI and Other
+# - RAM (p = 0.23) and DDR5 (p = 0.45) are not significant when the other
+#   variables are in the model
+```
+
+### Checking the assumptions of the linear regression
+
+```{r}
+#| fig-height: 3.4
+# Check the average pattern and spread, then the residual distribution.
+par(mfrow = c(1, 2))
+plot(model_lm, which = c(1, 2))
+par(mfrow = c(1, 1))
+
+shapiro.test(residuals(model_lm))
+```
+
+The residuals stay near zero on average, with little curvature. Their spread varies somewhat, and there are few laptops at the highest fitted prices, so constant variance is only an approximation. The Q–Q plot follows the line through the middle and departs at both tails. The Shapiro–Wilk test also detects a departure from normality (p = 0.0019), so we interpret the regression intervals and tests with care. Section 3.4 checks where the model makes its largest errors on held-out laptops.
+
+### Q1, Model 2: decision tree
+
+```{r}
+# ============================================================
+# Part 4: Q1 decision tree
+# ============================================================
+# rpart builds the tree; because log_price is a number it makes a regression tree
+
+model_tree_full <- rpart(q1_formula, data = model_data)
+
+# a big tree can learn the training laptops too well (overfitting)
+# printcp shows the cross-validated error (xerror) for each tree size
+printcp(model_tree_full)
+plotcp(model_tree_full)
+
+# we prune the tree at the size with the smallest cross-validated error
+best_cp <- model_tree_full$cptable[which.min(model_tree_full$cptable[, "xerror"]), "CP"]
+best_cp
+model_tree <- prune(model_tree_full, cp = best_cp)
+
+# draw the tree
+# each box shows the predicted log price and the percent of laptops in it
+rpart.plot(model_tree, main = "Decision tree for log(price)")
+
+# the same tree with the predicted price in OMR in each box
+rpart.plot(model_tree, main = "Decision tree (predicted price in OMR)",
+           node.fun = function(x, labs, digits, varlen) {
+             paste0(round(exp(x$frame$yval)), " OMR\n", x$frame$n, " laptops")
+           })
+
+# Count the primary split rules and show them beside rpart's raw importance scores.
+primary_counts <- table(model_tree$frame$var[model_tree$frame$var != "<leaf>"])
+scores <- sort(model_tree$variable.importance, decreasing = TRUE)
+tree_importance <- data.frame(
+  Variable = names(scores),
+  Primary_splits = as.integer(primary_counts[names(scores)]),
+  Raw_importance = round(unname(scores), 2)
+)
+tree_importance$Primary_splits[is.na(tree_importance$Primary_splits)] <- 0L
+kable(tree_importance, row.names = FALSE,
+      caption = "Primary splits and raw importance in the fitted regression tree")
+
+```
+
+The lowest cross-validated relative error among the candidate trees was 0.189 at CP = 0.01. The selected tree has seven primary splits and eight final groups. Four splits use GPU memory, two use screen resolution and one uses brand. The first question is whether GPU memory is below 7 GB. The lowest leaf predicts 383 OMR for 68 laptops with GPU memory below 5 GB and resolution below about 2.5 MP. The highest predicts 2,489 OMR for eight laptops with at least 20 GB of GPU memory.
+
+### Q2: ordinal logistic regression
+
+```{r}
+# ============================================================
+# Part 5: Q2 ordinal logistic regression
+# ============================================================
+# Hess = TRUE so R can calculate the standard errors
+
+model_q2 <- MASS::polr(gpu_level ~ log_price, data = model_data, Hess = TRUE)
+summary(model_q2)
+
+# polr does not give p-values, so we calculate them from the t values
+q2_coef <- coef(summary(model_q2))
+q2_table <- data.frame(
+  Term     = rownames(q2_coef),
+  Estimate = q2_coef[, "Value"],
+  SE       = q2_coef[, "Std. Error"],
+  P_value  = 2 * pnorm(-abs(q2_coef[, "t value"]))
+)
+kable(q2_table, digits = 4, row.names = FALSE,
+      caption = "Ordinal logistic regression (response = graphics card level)")
+
+# odds ratio for a 10% higher price
+# exp(b * log(1.1)) = how many times the odds of a higher level change
+exp(coef(model_q2)["log_price"] * log(1.1))
+
+# Entry|Mid and Mid|High are intercepts for the two cumulative logits.
+# The positive price coefficient (7.50, p < 0.001) favors higher levels.
+# For a 10% higher price, each set of cumulative odds is multiplied by 2.04.
+```
+
+### Checking the assumptions of the ordinal logistic regression
+
+```{r}
+# The Brant test checks whether the log-price slope differs across the two cutoffs.
+# A large p-value means the data give little evidence of different slopes.
+brant::brant(model_q2)
+
+# Compare the ordinal fit with a multinomial model that allows different slopes.
+model_q2_multi <- nnet::multinom(factor(gpu_level, ordered = FALSE) ~ log_price,
+                                 data = model_data, trace = FALSE)
+data.frame(Model = c("Ordinal", "Multinomial"),
+           AIC   = c(AIC(model_q2), AIC(model_q2_multi))) |>
+  kable(digits = 1, caption = "AIC of the two Q2 models (smaller is better)")
+
+# c) does the model follow the data?
+# we split the laptops into 5 price groups and compare the real share of each
+# level with the share the model predicts
+check_q2 <- model_data |>
+  mutate(price_group = cut(price_omr,
+                           breaks = quantile(price_omr, probs = seq(0, 1, 0.2)),
+                           include.lowest = TRUE)) |>
+  bind_cols(as.data.frame(predict(model_q2, type = "probs"))) |>
+  group_by(price_group) |>
+  summarise(n = n(),
+            Real_Entry = mean(gpu_level == "Entry"), Pred_Entry = mean(Entry),
+            Real_Mid   = mean(gpu_level == "Mid"),   Pred_Mid   = mean(Mid),
+            Real_High  = mean(gpu_level == "High"),  Pred_High  = mean(High))
+kable(check_q2, digits = 2, caption = "Real and predicted share of each level by price group")
+
+# Brant p = 0.28 gives little evidence against a common slope.
+# The ordinal model has the lower AIC (260.8 versus 264.7).
+# Within the fitting data, observed and predicted shares are close in these
+# five broad price groups. In the highest group, both High shares round to 0.75.
+```
+
+## 3.4 Model Performance and Validation
+
+We randomly split the 340 modelled listings into ten groups of 34, called **folds**. In each round, 306 listings train each model and the remaining 34 test it. We rotate the test group until each laptop has one held-out prediction per model. Both Q1 models use the same folds.
+
+For Q1 we convert predicted log prices to OMR with `exp()`. MAE is the average absolute price error. RMSE gives large errors more weight, and predictive R² describes performance on the OMR scale. The tree's CP was selected earlier using all 340 listings and reused across the folds. Its scores therefore describe this fixed setting and may be optimistic for the full selection process. For Q2 we compare held-out classifications with the baseline of always predicting Entry and check each actual level in the confusion matrix.
+
+```{r}
+# ============================================================
+# Part 6: 10-fold cross-validation for Q1 and Q2
+# ============================================================
+
+k <- 10
+folds <- sample(rep(1:k, length.out = nrow(model_data)))
+
+cv_q1 <- data.frame()
+cv_q2 <- data.frame()
+
+for (i in 1:k) {
+  train <- model_data[folds != i, ]
+  test  <- model_data[folds == i, ]
+
+  # Q1
+  fit_lm <- lm(q1_formula, data = train)
+  fit_tree <- rpart(q1_formula, data = train, cp = best_cp)
+  cv_q1 <- rbind(cv_q1, data.frame(
+    fold    = i,
+    name    = test$name,
+    actual  = test$price_omr,
+    pred_lm = exp(predict(fit_lm, newdata = test)),
+    pred_tree = exp(predict(fit_tree, newdata = test))))
+
+  # Q2
+  fit_q2 <- MASS::polr(gpu_level ~ log_price, data = train, Hess = TRUE)
+  cv_q2 <- rbind(cv_q2, data.frame(
+    fold      = i,
+    actual    = test$gpu_level,
+    predicted = predict(fit_q2, newdata = test, type = "class")))
+}
+
+# ---- Q1 performance ----
+rmse <- function(actual, pred) sqrt(mean((actual - pred)^2))
+mae  <- function(actual, pred) mean(abs(actual - pred))
+r2   <- function(actual, pred) 1 - sum((actual - pred)^2) / sum((actual - mean(actual))^2)
+
+q1_performance <- data.frame(
+  Model     = c("Linear regression", "Decision tree"),
+  RMSE_OMR  = c(rmse(cv_q1$actual, cv_q1$pred_lm), rmse(cv_q1$actual, cv_q1$pred_tree)),
+  MAE_OMR   = c(mae(cv_q1$actual, cv_q1$pred_lm),  mae(cv_q1$actual, cv_q1$pred_tree)),
+  R_squared = c(r2(cv_q1$actual, cv_q1$pred_lm),   r2(cv_q1$actual, cv_q1$pred_tree))
+)
+kable(q1_performance, digits = 3, row.names = FALSE,
+      caption = "Q1: performance of the two models (10-fold cross-validation)")
+
+fold_rmse <- cv_q1 |>
+  group_by(fold) |>
+  summarise(Linear_regression = rmse(actual, pred_lm),
+            Decision_tree     = rmse(actual, pred_tree))
+kable(fold_rmse, digits = 2, caption = "Q1: RMSE (OMR) in each fold")
+sum(fold_rmse$Linear_regression < fold_rmse$Decision_tree)   # folds won by the regression
+
+# one fold has a very big regression error, so we look for the laptops with the biggest errors
+cv_q1 |>
+  mutate(error_lm = pred_lm - actual, error_tree = pred_tree - actual) |>
+  arrange(desc(abs(error_lm))) |>
+  select(name, actual, pred_lm, pred_tree, error_lm, error_tree) |>
+  head(3) |>
+  kable(digits = 0, caption = "Q1: the 3 laptops with the biggest regression error")
+
+# RMSE again without the laptop with the biggest regression error
+worst <- which.max(abs(cv_q1$pred_lm - cv_q1$actual))
+data.frame(
+  Model = c("Linear regression", "Decision tree"),
+  RMSE_without_worst = c(rmse(cv_q1$actual[-worst], cv_q1$pred_lm[-worst]),
+                         rmse(cv_q1$actual[-worst], cv_q1$pred_tree[-worst]))
+) |>
+  kable(digits = 1, caption = "Q1: RMSE (OMR) without the laptop with the biggest error")
+
+cv_q1 |>
+  pivot_longer(c(pred_lm, pred_tree), names_to = "model", values_to = "predicted") |>
+  mutate(model = if_else(model == "pred_lm", "Linear regression", "Decision tree")) |>
+  ggplot(aes(x = actual, y = predicted)) +
+  geom_point(alpha = 0.5, color = "steelblue") +
+  geom_abline(intercept = 0, slope = 1, color = "red") +
+  facet_wrap(~ model) +
+  labs(title = "Q1: predicted vs actual price (cross-validation)",
+       x = "Actual price (OMR)", y = "Predicted price (OMR)") +
+  theme_minimal()
+
+# ---- Q2 performance ----
+confusion <- table(Actual = cv_q2$actual, Predicted = cv_q2$predicted)
+confusion
+
+accuracy <- sum(diag(confusion)) / sum(confusion)
+baseline <- max(table(model_data$gpu_level)) / nrow(model_data)   # always say "Entry"
+
+# accuracy inside each real level (how many of each level the model got right)
+level_accuracy <- diag(confusion) / rowSums(confusion)
+
+data.frame(Measure = c("Accuracy of the model", "Baseline (always Entry)",
+                       "Correct Entry", "Correct Mid", "Correct High"),
+           Value = c(accuracy, baseline, level_accuracy)) |>
+  kable(digits = 3, caption = "Q2: accuracy (10-fold cross-validation)")
+
+# what we found:
+# Q1
+# - linear regression: RMSE = 405.8 OMR, MAE = 128.1 OMR, R squared = 0.294
+# - decision tree:     RMSE = 210.1 OMR, MAE = 126.8 OMR, R squared = 0.811
+# - the MAE of the two models is almost the same (about 127-128 OMR)
+# - the regression wins in 6 of the 10 folds
+# - the big RMSE of the regression comes from fold 5 (RMSE = 1178 OMR):
+#   the Asus ROG Strix SCAR 18 (8 TB, 3233 OMR) gets a predicted price of about
+#   10,000 OMR, because 8 TB is far outside the storage of the other laptops and
+#   the regression continues the storage effect in a straight line on the log scale
+# - without this one laptop the regression RMSE drops to about 170 OMR and the
+#   tree RMSE is about 200 OMR (see the table above)
+# Q2
+# - accuracy = 0.841 compared with a baseline of 0.674, so using the price
+#   gives 17 percentage points more correct answers than always saying "Entry"
+# - the model is good at Entry (93.4% correct) and High (84.5% correct)
+# - it is weak at Mid (43.4% correct): 25 of the 53 Mid laptops were predicted
+#   as Entry, because Mid and Entry laptops overlap a lot in price
+# - 52 of the 54 errors are between neighboring levels. The other two are
+#   actual High laptops predicted as Entry.
+```
+
+### Choosing the model
+
+**Q1:** We retain linear regression to explain how price changes with each specification while the others stay fixed. For prediction across all held-out listings, the tree has the lower RMSE (210.1 versus 405.8 OMR) and a slightly lower MAE (126.8 versus 128.1 OMR). Regression has lower RMSE in six of the ten folds. In fold 5 it predicts 10,018 OMR for an 8 TB Asus listed at 3,233 OMR. Omitting this one prediction from scoring gives RMSEs of 171.3 OMR for regression and 200.2 OMR for the tree. This sensitivity check shows how much one error affects RMSE. The full-sample scores include that genuine listing. Predictions for rare configurations deserve particular care.
+
+**Q2:** We retain ordinal logistic regression. The Brant test gives little evidence against a common price slope (p = 0.28), and the ordinal model has the lower AIC (260.8 versus 264.7). The 10-fold results below the confusion matrix show where the model is useful and where the middle class is difficult to identify.
+
+## 3.5 Interpretation and Conclusions
+
+### Q1: what affects the price
+
+Because the response is log(price), we change each coefficient to a percent change in price with $(e^{b} - 1) \times 100$.
+
+```{r}
+# ============================================================
+# Part 7: interpretation
+# ============================================================
+
+percent_table <- data.frame(
+  Term           = names(coef(model_lm))[-1],
+  Percent_change = (exp(coef(model_lm)[-1]) - 1) * 100,
+  Lower_95       = (exp(confint(model_lm)[-1, 1]) - 1) * 100,
+  Upper_95       = (exp(confint(model_lm)[-1, 2]) - 1) * 100,
+  P_value        = summary(model_lm)$coefficients[-1, 4]
+)
+kable(percent_table, digits = 3, row.names = FALSE,
+      caption = "Q1: percent change in price for each term, other variables held constant")
+
+# example: predict the price of one typical laptop with both models
+example_laptop <- data.frame(
+  threads = 20, ram_gb = 16, storage_gb = 512, gpu_memory_gb = 8,
+  resolution_mp = 2.074, screen_inches = 15.6,
+  ddr5       = factor("Yes", levels = levels(model_data$ddr5)),
+  cpu_tier   = factor("Mid", levels = levels(model_data$cpu_tier)),
+  gpu_series = factor("RTX 40", levels = levels(model_data$gpu_series)),
+  brand      = factor("Lenovo", levels = levels(model_data$brand))
+)
+
+data.frame(
+  Model = c("Linear regression", "Decision tree"),
+  Predicted_price_OMR = c(exp(predict(model_lm, newdata = example_laptop)),
+                          exp(predict(model_tree, newdata = example_laptop)))
+) |>
+  kable(digits = 1, caption = "Q1: predicted price of the example laptop")
+```
+
+### Q2: what a budget can buy
+
+```{r}
+# probability of each graphics card level for different budgets
+budgets <- data.frame(price_omr = c(300, 400, 500, 600, 800, 1000, 1500, 2000))
+budgets$log_price <- log(budgets$price_omr)
+
+budget_table <- cbind(budgets["price_omr"],
+                      predict(model_q2, newdata = budgets, type = "probs"),
+                      Expected_level = predict(model_q2, newdata = budgets, type = "class"))
+kable(budget_table, digits = 2, row.names = FALSE,
+      caption = "Q2: probability of each graphics card level for a given budget")
+
+# the same idea as a plot, for every budget from 250 to 3000 OMR
+budget_curve <- data.frame(price_omr = seq(250, 3000, by = 10))
+budget_curve$log_price <- log(budget_curve$price_omr)
+budget_curve <- cbind(budget_curve, predict(model_q2, newdata = budget_curve, type = "probs"))
+
+budget_curve |>
+  pivot_longer(c(Entry, Mid, High), names_to = "level", values_to = "probability") |>
+  mutate(level = factor(level, levels = c("Entry", "Mid", "High"))) |>
+  ggplot(aes(x = price_omr, y = probability, color = level)) +
+  geom_line(linewidth = 1) +
+  labs(title = "Q2: probability of each graphics card level by budget",
+       x = "Budget (OMR)", y = "Probability", color = "GPU level") +
+  theme_minimal()
+
+# the budget where Mid becomes more likely than Entry, and High more likely than Mid
+budget_curve$price_omr[which(budget_curve$Mid > budget_curve$Entry)[1]]
+budget_curve$price_omr[which(budget_curve$High > budget_curve$Mid)[1]]
+```
+
+### Answers to our questions
+
+**Q1: How well can we predict a laptop’s price from its specifications?** The linear regression explains about 89% of the variation in log price in the fitting data. Its held-out MAE is 128 OMR across all listings. Its large error on the 8 TB laptop shows why that average is an incomplete guide for unusual configurations. With the other specifications held constant, a High-tier processor is associated with about 40% higher price than an Entry processor, an RTX 50 card with about 32% higher price than an older card, and each additional GB of dedicated GPU memory with about 4.7% higher price. For the example Lenovo configuration, regression predicts 615 OMR and the tree predicts 722 OMR.
+
+**Q2: Given a budget, what graphics card level can a buyer expect?** We interpret a budget as the listing price being considered. On the 10 OMR prediction grid, Entry is most likely below about 770 OMR, Mid first leads at 770 OMR, and High first leads at 1,050 OMR. At 600 OMR the estimated Entry probability is 84%. At 800 OMR the probabilities are 38% Entry, 52% Mid and 10% High. At 1,500 OMR the estimated High probability is 93%. Across held-out laptops, the model classified 286 of 340 correctly (84.1%), compared with 229 of 340 (67.4%) for always predicting Entry. It found 23 of the 53 actual Mid laptops (43.4%). Price alone leaves considerable uncertainty about that tier.
+
+### Association, not causation
+
+The data is observational: the website lists laptops, and we did not change any spec ourselves. So a result like "+4.7% for each extra GB of GPU memory" shows how the price and the spec move together in this data. It does not mean that adding memory to a laptop would raise its price by that amount, because things that come with a stronger GPU, like better cooling, are not in the data. In the same way, Q2 shows which graphics card levels are common at each price, not that paying more causes a better card.
+
+A significant result is also not always important in practice. The number of threads is significant (p = 0.031), but each extra thread is linked to only about 0.5% higher price, so going from 16 to 20 threads adds about 2%, or about 13 OMR on a 615 OMR laptop. Storage is also significant, but 512 GB more storage adds only about 3% (about 18 OMR). On the other hand, Dell laptops cost about 10% more than Lenovo laptops with the same specs (about 60 OMR), which is a noticeable amount for a buyer, but this difference is not significant (p = 0.059), so we cannot be sure it is real.
+
+### Limitations
+
+**Limitations of the data:**
+
+-   The prices come from one Indian website at one time and are converted to OMR. Real prices in Oman include shipping, tax and the shop's markup.
+-   Some things that affect the price are not in the data, like the screen refresh rate, build quality, weight and battery.
+-   We filled 48 RAM types, 42 thread values and 11 GPU memory values from similar laptops or manufacturer websites, so a few values may not be exact.
+-   Some brands and processors have few laptops, so we grouped them, and we lose the detail inside each group.
+
+**Limitations of the models:**
+
+-   For Q1, exponentiating a predicted mean log price gives a geometric-mean price. An arithmetic mean price can be higher. Interpreting the prediction as a conditional median also requires a zero conditional median error on the log scale.
+-   The residuals of the linear regression are not perfectly normal (Shapiro p = 0.0019), so the p-values are approximate.
+-   The regression uses storage as a straight line on the log scale, so it gives a far too high price for the one laptop with 8 TB.
+-   The decision tree gives the same price to all laptops in a final group, so it cannot show small price differences inside a group.
+-   In Q2 most laptops are Entry, so the model has fewer Mid and High laptops to learn from.
+-   Q2 uses only the price. Two laptops with the same price can have different graphics cards because the money went to other parts, so the model gives the most likely level, not a sure answer.
+-   The models only apply to laptops similar to the ones in the data (about 240 to 3,200 OMR).
