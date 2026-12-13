@@ -56,6 +56,8 @@ install.packages(c("shiny", "MASS", "rpart"))
 shiny::runApp("GamingLaptopExplorer")
 ```
 
+![The Gaming Laptop Explorer estimates OMR 615 with linear regression and OMR 722 with a regression tree for the default Lenovo configuration.](laptop-explorer.png)
+
 Try the default Lenovo configuration in **Predict price**. Regression estimates OMR 615 and the tree estimates OMR 722. In **Explore a budget**, change the price from OMR 600 to OMR 800. In **Model validation**, select fold 5 to see the effect of the 8 TB Asus.
 
 ## Reproduce the report
